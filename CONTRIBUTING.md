@@ -65,12 +65,12 @@ Build distributions:
 python -m build --sdist --wheel
 ```
 
-Translation workflow with Task:
+Translation workflow (Babel):
 
 ```bash
-task babel-extract
-task babel-update
-task babel-compile
+pybabel extract --sort-output -F babel.cfg -o translations/messages.pot .
+pybabel update -i translations/messages.pot -d translations -l de
+pybabel compile -d translations
 ```
 
 Run OctoPrint in safe mode when manually testing plugin behavior:
@@ -97,15 +97,6 @@ Before opening a PR, check that:
 - commit messages are clear and focused
 
 If possible, keep each PR to one concern.
-
-## Authors
-
-Contributors are listed in [AUTHORS.md](AUTHORS.md). To add yourself, append a new line in one of these formats:
-
-```text
-- Name <email>
-- Name (@github-handle)
-```
 
 ## License
 

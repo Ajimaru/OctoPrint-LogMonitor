@@ -46,8 +46,14 @@ develop = [
     "build",
     "pytest",
     "pytest-cov",
-    "go-task-bin",
     "flask"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "smoke: mark test as smoke test",
+    "regression: mark test as regression test",
 ]
 
 [tool.black]

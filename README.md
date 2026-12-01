@@ -177,7 +177,7 @@ Note: For logs and troubleshooting, enable "debug logging" in the plugin setting
 ## Credits
 
 - **Development**: Built following [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
-- **Contributors**: See [AUTHORS.md](AUTHORS.md)
+- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
 
 ## 100% Badge Coverage
 

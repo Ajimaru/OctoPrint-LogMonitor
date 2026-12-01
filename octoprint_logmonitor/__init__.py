@@ -12,13 +12,14 @@ import logging
 import os
 import threading
 from datetime import datetime
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import Any, Literal
 
 import flask
 import octoprint.plugin
 from octoprint.server.util.flask import no_firstrun_access
 
-from ._version import VERSION as PLUGIN_VERSION
 from .log_searcher import LogSearcher
 from .log_tailer import LogTailer
 from .security import (
@@ -36,6 +37,12 @@ from .security import (
 
 # pylint: disable=broad-except,global-statement,too-many-lines
 # intentional: plugin handlers must not crash OctoPrint
+
+# Version lives in pyproject.toml; read it back from the package metadata.
+try:
+    PLUGIN_VERSION = _pkg_version("OctoPrint-LogMonitor")
+except PackageNotFoundError:
+    PLUGIN_VERSION = "0.0.0+unknown"
 
 
 # Error codes returned by ``_resolve_log_path``.
