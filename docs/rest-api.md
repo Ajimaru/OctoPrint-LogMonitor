@@ -20,9 +20,7 @@ List available log files.
 
 ```json
 {
-  "files": [
-    { "name": "octoprint.log", "size": 123456, "modified": 1719999999.0 }
-  ]
+  "files": [{ "name": "octoprint.log", "size": 123456, "modified": 1719999999.0 }]
 }
 ```
 
@@ -64,9 +62,7 @@ Export search results (the client sends the results back).
 
 ```json
 {
-  "results": [
-    { "timestamp": "…", "logger": "…", "level": "…", "message": "…" }
-  ],
+  "results": [{ "timestamp": "…", "logger": "…", "level": "…", "message": "…" }],
   "format": "csv"
 }
 ```

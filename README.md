@@ -6,7 +6,7 @@
 <!-- markdownlint-enable MD041 MD033 -->
 
 [![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=gnu&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/blob/main/LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![OctoPrint](https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
 [![Latest Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-LogMonitor/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
@@ -177,7 +177,7 @@ Note: For logs and troubleshooting, enable "debug logging" in the plugin setting
 ## Credits
 
 - **Development**: Built following [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
-- **Contributors**: See [AUTHORS.md](AUTHORS.md)
+- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
 
 ## 100% Badge Coverage
 
@@ -190,10 +190,7 @@ Summary: this project exposes many status and quality badges (CI, linting, cover
 ### 🏗️ 1. Build & Test Status
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/ci.yml?query=branch%3Amain)
-[![i18n](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/i18n.yml?branch=main&style=flat-square&label=i18n&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/i18n.yml?query=branch%3Amain)
-[![Lint](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/lint.yml?branch=main&style=flat-square&label=Lint&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/lint.yml?query=branch%3Amain)
 [![Docs workflow](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/docs.yml?branch=main&style=flat-square&label=docs&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/docs.yml?query=branch%3Amain)
-[![Bandit SARIF](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/bandit-sarif.yml?branch=main&style=flat-square&label=Bandit%20SARIF&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/bandit-sarif.yml?query=branch%3Amain)
 
 ### 🧪 2. Code Quality & Formatting
 
@@ -215,7 +212,7 @@ Summary: this project exposes many status and quality badges (CI, linting, cover
 [![Latest Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-LogMonitor/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
 [![Pre‑Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?include_prereleases&label=pre-release&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![OctoPrint](https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
 [![Maintenance](https://img.shields.io/maintenance/yes/2026?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/graphs/commit-activity)
 

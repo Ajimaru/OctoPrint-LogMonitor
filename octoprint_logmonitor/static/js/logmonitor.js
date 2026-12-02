@@ -24,11 +24,7 @@ $(() => {
         self.activeSubtab = ko.observable("live");
 
         self.switchSubtab = (tabName) => {
-            if (
-                tabName !== "live" &&
-                tabName !== "search" &&
-                tabName !== "history"
-            ) {
+            if (tabName !== "live" && tabName !== "search" && tabName !== "history") {
                 return false;
             }
 
@@ -49,9 +45,7 @@ $(() => {
             var ps = getPluginSettings();
             var setting = ps && ps[settingName];
             if (typeof setting === "function") return setting();
-            return setting === undefined || setting === null
-                ? fallbackValue
-                : setting;
+            return setting === undefined || setting === null ? fallbackValue : setting;
         }
 
         self.isDebugMode = ko.pureComputed(() => {
@@ -100,10 +94,7 @@ $(() => {
                             : 0;
                     new PNotify({
                         title: "Log Monitor",
-                        text:
-                            "Wrote " +
-                            count +
-                            " debug test entries to OctoPrint log.",
+                        text: "Wrote " + count + " debug test entries to OctoPrint log.",
                         type: "success",
                     });
                 })
@@ -214,19 +205,14 @@ $(() => {
         self.alertDetails = ko.pureComputed(() => {
             var counts = self.alertCounts();
             var parts = [];
-            [
-                "CRITICAL",
-                "ERROR",
-                "WARNING",
-                "UNKNOWN",
-                "INFO",
-                "DEBUG",
-            ].forEach((level) => {
-                var count = counts[level] || 0;
-                if (count > 0) {
-                    parts.push(level + ": " + count);
-                }
-            });
+            ["CRITICAL", "ERROR", "WARNING", "UNKNOWN", "INFO", "DEBUG"].forEach(
+                (level) => {
+                    var count = counts[level] || 0;
+                    if (count > 0) {
+                        parts.push(level + ": " + count);
+                    }
+                },
+            );
             return parts.join(" | ");
         });
 
@@ -237,19 +223,14 @@ $(() => {
 
             var counts = self.alertCounts();
             var lines = [];
-            [
-                "CRITICAL",
-                "ERROR",
-                "WARNING",
-                "UNKNOWN",
-                "INFO",
-                "DEBUG",
-            ].forEach((level) => {
-                var count = counts[level] || 0;
-                if (count > 0) {
-                    lines.push(level + ": " + count);
-                }
-            });
+            ["CRITICAL", "ERROR", "WARNING", "UNKNOWN", "INFO", "DEBUG"].forEach(
+                (level) => {
+                    var count = counts[level] || 0;
+                    if (count > 0) {
+                        lines.push(level + ": " + count);
+                    }
+                },
+            );
 
             return "Alerts\n" + lines.join("\n");
         });
@@ -305,19 +286,13 @@ $(() => {
                 // Apply severity filter
                 if (line.level === "DEBUG" && !self.showDebug()) return false;
                 if (line.level === "INFO" && !self.showInfo()) return false;
-                if (line.level === "WARNING" && !self.showWarning())
-                    return false;
+                if (line.level === "WARNING" && !self.showWarning()) return false;
                 if (line.level === "ERROR" && !self.showError()) return false;
-                if (line.level === "CRITICAL" && !self.showCritical())
-                    return false;
-                if (line.level === "UNKNOWN" && !self.showUnknown())
-                    return false;
+                if (line.level === "CRITICAL" && !self.showCritical()) return false;
+                if (line.level === "UNKNOWN" && !self.showUnknown()) return false;
 
                 // Apply text filter
-                if (
-                    filter &&
-                    line.message.toLowerCase().indexOf(filter) === -1
-                ) {
+                if (filter && line.message.toLowerCase().indexOf(filter) === -1) {
                     return false;
                 }
 
@@ -328,8 +303,7 @@ $(() => {
         // Computed: Status text
         self.statusText = ko.computed(() => {
             if (self.isStreaming()) {
-                var activeFile =
-                    self.activeStreamFile() || self.selectedLogFile();
+                var activeFile = self.activeStreamFile() || self.selectedLogFile();
                 var text = gettext("Streaming: ") + activeFile;
                 if (self.isSwitchingStream()) {
                     text += gettext(" (switching...)");
@@ -359,21 +333,16 @@ $(() => {
         self.statusSummary = ko.computed(() => {
             if (self.hasAlerts()) {
                 var count = self.alertCount();
-                return ngettext(
-                    "%(count)s alert",
-                    "%(count)s alerts",
+                return ngettext("%(count)s alert", "%(count)s alerts", count).replace(
+                    "%(count)s",
                     count,
-                ).replace("%(count)s", count);
+                );
             }
             return gettext("No alerts");
         });
 
-        self.showNavbar = ko.observable(
-            !!getPluginSetting("show_navbar", true),
-        );
-        self.showSidebar = ko.observable(
-            !!getPluginSetting("show_sidebar", true),
-        );
+        self.showNavbar = ko.observable(!!getPluginSetting("show_navbar", true));
+        self.showSidebar = ko.observable(!!getPluginSetting("show_sidebar", true));
 
         function bindVisibilityToSetting(settingKey, target) {
             var ps = getPluginSettings();
@@ -398,13 +367,8 @@ $(() => {
         self.paginationInfo = ko.pureComputed(() => {
             var pageSize = getPluginSetting("search_page_size", 50);
             var start = self.currentPage() * pageSize + 1;
-            var end = Math.min(
-                (self.currentPage() + 1) * pageSize,
-                self.totalResults(),
-            );
-            return (
-                "Showing " + start + "-" + end + " of " + self.totalResults()
-            );
+            var end = Math.min((self.currentPage() + 1) * pageSize, self.totalResults());
+            return "Showing " + start + "-" + end + " of " + self.totalResults();
         });
 
         self.updateSettingsDefaultLogFileDropdown = (fileNames) => {
@@ -415,11 +379,7 @@ $(() => {
 
             select.empty();
             select.append(
-                $(
-                    '<option value="">' +
-                        gettext("Select log file...") +
-                        "</option>",
-                ),
+                $('<option value="">' + gettext("Select log file...") + "</option>"),
             );
 
             fileNames.forEach((name) => {
@@ -455,9 +415,7 @@ $(() => {
 
         self.renderAlertMonitorStatus = (data, errorText) => {
             var target = $("#settings_plugin_logmonitor_alert_monitor_status");
-            var badge = $(
-                "#settings_plugin_logmonitor_alert_monitor_status_badge",
-            );
+            var badge = $("#settings_plugin_logmonitor_alert_monitor_status_badge");
             if (!target.length) return;
 
             function renderLogList(logs) {
@@ -522,9 +480,7 @@ $(() => {
 
         self.loadAlertMonitorStatus = function () {
             var target = $("#settings_plugin_logmonitor_alert_monitor_status");
-            var badge = $(
-                "#settings_plugin_logmonitor_alert_monitor_status_badge",
-            );
+            var badge = $("#settings_plugin_logmonitor_alert_monitor_status_badge");
             if (target.length) {
                 target.text("Loading alert monitor status...");
             }
@@ -562,10 +518,7 @@ $(() => {
                 return;
             }
 
-            if (
-                currentSelection &&
-                fileNames.indexOf(currentSelection) !== -1
-            ) {
+            if (currentSelection && fileNames.indexOf(currentSelection) !== -1) {
                 return;
             }
 
@@ -596,9 +549,7 @@ $(() => {
 
                     var fileNames = rawFiles
                         .map((file) => {
-                            return typeof file === "string"
-                                ? file
-                                : file && file.name;
+                            return typeof file === "string" ? file : file && file.name;
                         })
                         .filter((name) => {
                             return typeof name === "string" && name.length > 0;
@@ -692,9 +643,7 @@ $(() => {
                     }
 
                     self.isStreaming(true);
-                    self.activeStreamFile(
-                        (response && response.file) || streamFile,
-                    );
+                    self.activeStreamFile((response && response.file) || streamFile);
 
                     if (!flushIntervalId) {
                         flushIntervalId = setInterval(flushLineBuffer, 1000);
@@ -755,9 +704,7 @@ $(() => {
 
         // Search functions
         self.searchButtonText = ko.pureComputed(() => {
-            return self.isSearching()
-                ? gettext("Searching...")
-                : gettext("Search");
+            return self.isSearching() ? gettext("Searching...") : gettext("Search");
         });
 
         function escapeHtml(value) {
@@ -798,9 +745,7 @@ $(() => {
                         continue;
                     }
 
-                    pieces.push(
-                        escapeHtml(rawText.slice(lastIndex, match.index)),
-                    );
+                    pieces.push(escapeHtml(rawText.slice(lastIndex, match.index)));
                     pieces.push(
                         '<mark class="logmonitor-search-highlight">' +
                             escapeHtml(matchedText) +
@@ -838,8 +783,7 @@ $(() => {
             }
             self.lastSearchAt = now;
 
-            var pageSize =
-                self.settings.settings.plugins.logmonitor.search_page_size();
+            var pageSize = self.settings.settings.plugins.logmonitor.search_page_size();
             var offset = self.currentPage() * pageSize;
 
             if (
@@ -877,8 +821,7 @@ $(() => {
 
                     var message = "Error performing search";
                     if (error && error.status === 429) {
-                        message =
-                            "Too many search requests. Please wait a moment.";
+                        message = "Too many search requests. Please wait a moment.";
                     }
 
                     self.debugLog("Search failed", {
@@ -976,8 +919,7 @@ $(() => {
                 return;
             }
 
-            var url =
-                pluginBaseUrl + "/download/" + encodeURIComponent(filename);
+            var url = pluginBaseUrl + "/download/" + encodeURIComponent(filename);
 
             self.downloadInProgress(true);
 
@@ -1071,8 +1013,7 @@ $(() => {
             bindVisibilityToSetting("show_sidebar", self.showSidebar);
 
             var pluginSettings = getPluginSettings();
-            var defaultLogFileObs =
-                pluginSettings && pluginSettings.default_log_file;
+            var defaultLogFileObs = pluginSettings && pluginSettings.default_log_file;
             if (typeof defaultLogFileObs === "function") {
                 defaultLogFileObs.subscribe((newValue) => {
                     var files = self.availableLogFiles();
@@ -1089,18 +1030,14 @@ $(() => {
             self.selectedLogFile.subscribe((newValue) => {
                 if (suppressStreamSwitch) return;
                 if (!self.isStreaming() || self.isSwitchingStream()) return;
-                if (typeof newValue !== "string" || newValue.length === 0)
-                    return;
+                if (typeof newValue !== "string" || newValue.length === 0) return;
                 if (newValue === self.activeStreamFile()) return;
 
                 self.startStream(newValue, { isAutoSwitch: true });
             });
 
-            if (
-                self.settings.settings.plugins.logmonitor.auto_start_streaming()
-            ) {
-                var file =
-                    self.settings.settings.plugins.logmonitor.default_log_file();
+            if (self.settings.settings.plugins.logmonitor.auto_start_streaming()) {
+                var file = self.settings.settings.plugins.logmonitor.default_log_file();
                 if (file) {
                     setSelectedLogFile(file);
                     setTimeout(() => {
@@ -1161,8 +1098,7 @@ $(() => {
 
             // In-app OctoPrint-style toast notification (PNotify)
             if (alert.notification_enabled) {
-                var notificationMessage =
-                    alert.message || "Severity: " + alert.level;
+                var notificationMessage = alert.message || "Severity: " + alert.level;
                 var pnotifyType = "info";
 
                 if (alert.level === "CRITICAL" || alert.level === "ERROR") {

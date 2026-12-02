@@ -11,7 +11,7 @@ Keep changes small, testable, and focused.
 
 ## Local setup
 
-- Python 3.9+
+- Python 3.9 to 3.15
 - A local OctoPrint environment for manual testing
 
 For full contribution details, see the repository [CONTRIBUTING.md](https://github.com/Ajimaru/OctoPrint-LogMonitor/blob/main/CONTRIBUTING.md).
