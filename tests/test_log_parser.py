@@ -21,9 +21,7 @@ class TestParseLine(unittest.TestCase):
 
     def test_parse_standard_line_without_milliseconds(self):
         """Timestamps without milliseconds are accepted."""
-        parsed = parse_line(
-            "2024-01-01 10:00:00 - octoprint.server - ERROR - Boom"
-        )
+        parsed = parse_line("2024-01-01 10:00:00 - octoprint.server - ERROR - Boom")
 
         self.assertEqual(parsed["timestamp"], "2024-01-01 10:00:00")
         self.assertEqual(parsed["level"], "ERROR")
@@ -41,9 +39,7 @@ class TestParseLine(unittest.TestCase):
 
     def test_parse_simple_serial_line_infers_level(self):
         """Simple serial format infers severity from message keywords."""
-        parsed = parse_line(
-            "2024-01-01 10:00:00,123 - Recv: Error:checksum mismatch"
-        )
+        parsed = parse_line("2024-01-01 10:00:00,123 - Recv: Error:checksum mismatch")
 
         self.assertEqual(parsed["logger"], "serial.log")
         self.assertEqual(parsed["level"], "ERROR")
@@ -77,9 +73,7 @@ class TestParseLine(unittest.TestCase):
 
     def test_parse_normalizes_tabs(self):
         """Tabs are normalised to four spaces in raw and message."""
-        parsed = parse_line(
-            "2024-01-01 10:00:00,123 - test - INFO - col1\tcol2\n"
-        )
+        parsed = parse_line("2024-01-01 10:00:00,123 - test - INFO - col1\tcol2\n")
 
         self.assertNotIn("\t", parsed["raw"])
         self.assertNotIn("\t", parsed["message"])

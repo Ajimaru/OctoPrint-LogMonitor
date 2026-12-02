@@ -89,9 +89,7 @@ class LogTailer:
                 self._running = True
 
                 if self._logger:
-                    self._logger.info(
-                        f"LogTailer started for {self._filepath}"
-                    )
+                    self._logger.info(f"LogTailer started for {self._filepath}")
 
                 return True
 
@@ -125,9 +123,7 @@ class LogTailer:
 
             if self._thread.is_alive():
                 if self._logger:
-                    self._logger.warning(
-                        "LogTailer thread did not stop gracefully"
-                    )
+                    self._logger.warning("LogTailer thread did not stop gracefully")
                 return False
 
         if self._file:

@@ -105,9 +105,7 @@ class LogSearcher:
         # Validate and normalize severity levels
         if levels is not None:
             allowed_levels: set[str] = {
-                lvl.upper()
-                for lvl in levels
-                if lvl.upper() in self.VALID_LEVELS
+                lvl.upper() for lvl in levels if lvl.upper() in self.VALID_LEVELS
             }
         else:
             allowed_levels = self.VALID_LEVELS.copy()
@@ -117,16 +115,14 @@ class LogSearcher:
         if query and len(query) > MAX_QUERY_LENGTH:
             if self._logger:
                 self._logger.error(
-                    f"Search query rejected: exceeds {MAX_QUERY_LENGTH} "
-                    "characters"
+                    f"Search query rejected: exceeds {MAX_QUERY_LENGTH} characters"
                 )
             return {
                 "results": [],
                 "total": 0,
                 "offset": offset,
                 "limit": limit,
-                "error": f"Query exceeds maximum length of "
-                f"{MAX_QUERY_LENGTH} characters",
+                "error": f"Query exceeds maximum length of {MAX_QUERY_LENGTH} characters",
             }
         if query:
             try:
@@ -193,13 +189,9 @@ class LogSearcher:
                         for item in pending_after:
                             item[0]["context_after"].append(parsed)
                             item[1] -= 1
-                        pending_after = [
-                            item for item in pending_after if item[1] > 0
-                        ]
+                        pending_after = [item for item in pending_after if item[1] > 0]
 
-                    if self._matches_filters(
-                        parsed, search_pattern, allowed_levels
-                    ):
+                    if self._matches_filters(parsed, search_pattern, allowed_levels):
                         total_matches += 1
 
                         # Include this match on the requested page
@@ -207,13 +199,9 @@ class LogSearcher:
                             match_entry = parsed.copy()
 
                             if context_lines > 0:
-                                match_entry["context_before"] = list(
-                                    before_buffer or ()
-                                )
+                                match_entry["context_before"] = list(before_buffer or ())
                                 match_entry["context_after"] = []
-                                pending_after.append(
-                                    [match_entry, context_lines]
-                                )
+                                pending_after.append([match_entry, context_lines])
 
                             results.append(match_entry)
 

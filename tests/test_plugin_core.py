@@ -35,9 +35,7 @@ def _install_fake_octoprint():
         """
 
         @staticmethod
-        def route(
-            _rule, methods=None, **_kwargs
-        ):  # pylint: disable=unused-argument
+        def route(_rule, methods=None, **_kwargs):  # pylint: disable=unused-argument
             """No-op route decorator that returns
             the view function unchanged.
             """
@@ -61,7 +59,7 @@ def _install_fake_octoprint():
     fake_plugin.AssetPlugin = type(  # type: ignore[attr-defined]
         "AssetPlugin", (object,), {}
     )
-    setattr(fake_plugin, "BlueprintPlugin", DummyBlueprintPlugin)
+    fake_plugin.BlueprintPlugin = DummyBlueprintPlugin
 
     octoprint_module.plugin = fake_plugin  # type: ignore[attr-defined]
     sys.modules["octoprint"] = octoprint_module
@@ -236,9 +234,7 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
         self.assertIn("css", assets)
         configs = self.plugin.get_template_configs()
         config_types = {cfg["type"] for cfg in configs}
-        self.assertTrue(
-            {"tab", "navbar", "sidebar", "settings"}.issubset(config_types)
-        )
+        self.assertTrue({"tab", "navbar", "sidebar", "settings"}.issubset(config_types))
 
     def test_security_flags_are_explicitly_enabled(self):
         self.assertTrue(self.plugin.is_template_autoescaped())
@@ -254,14 +250,10 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
         )
         self.plugin._settings = FakeSettings(self.temp_dir, values)
 
-        configs = {
-            cfg["type"]: cfg for cfg in self.plugin.get_template_configs()
-        }
+        configs = {cfg["type"]: cfg for cfg in self.plugin.get_template_configs()}
 
         self.assertEqual(configs["navbar"]["styles"], ["display: none"])
-        self.assertEqual(
-            configs["sidebar"]["styles_wrapper"], ["display: none"]
-        )
+        self.assertEqual(configs["sidebar"]["styles_wrapper"], ["display: none"])
 
     def test_get_log_files_filters_and_sorts(self):
         (Path(self.temp_dir) / "b.log").write_text("b")
@@ -281,9 +273,7 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
         (Path(self.temp_dir) / "octoprint.log").write_text("entry")
 
         values = dict(self.plugin.get_settings_defaults())
-        self.plugin._settings = FakeSettingsNoArgBaseFolder(
-            self.temp_dir, values
-        )
+        self.plugin._settings = FakeSettingsNoArgBaseFolder(self.temp_dir, values)
 
         with self.app.test_request_context("/files", method="GET"):
             response = self.plugin.get_log_files()
@@ -379,9 +369,7 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
         self.assertEqual(self._status(response), 429)
 
     def test_search_logs_invalid_offset_limit(self):
-        with self.app.test_request_context(
-            "/search?offset=bad&limit=5", method="GET"
-        ):
+        with self.app.test_request_context("/search?offset=bad&limit=5", method="GET"):
             response = self.plugin.search_logs()
 
         self.assertEqual(self._status(response), 400)
@@ -403,25 +391,19 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
         self.assertEqual(self._status(response), 400)
 
     def test_search_logs_invalid_severity(self):
-        with self.app.test_request_context(
-            "/search?levels=NOPE", method="GET"
-        ):
+        with self.app.test_request_context("/search?levels=NOPE", method="GET"):
             response = self.plugin.search_logs()
 
         self.assertEqual(self._status(response), 400)
 
     def test_search_logs_rejects_invalid_filename(self):
-        with self.app.test_request_context(
-            "/search?file=../bad.log", method="GET"
-        ):
+        with self.app.test_request_context("/search?file=../bad.log", method="GET"):
             response = self.plugin.search_logs()
 
         self.assertEqual(self._status(response), 400)
 
     def test_search_logs_missing_file(self):
-        with self.app.test_request_context(
-            "/search?file=missing.log", method="GET"
-        ):
+        with self.app.test_request_context("/search?file=missing.log", method="GET"):
             response = self.plugin.search_logs()
 
         self.assertEqual(self._status(response), 404)
@@ -432,9 +414,7 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
 
         with (
             patch("octoprint_logmonitor.check_file_size", return_value=False),
-            self.app.test_request_context(
-                "/search?file=octoprint.log", method="GET"
-            ),
+            self.app.test_request_context("/search?file=octoprint.log", method="GET"),
         ):
             response = self.plugin.search_logs()
 
@@ -451,9 +431,7 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
             "limit": 50,
         }
 
-        with self.app.test_request_context(
-            "/search?file=octoprint.log", method="GET"
-        ):
+        with self.app.test_request_context("/search?file=octoprint.log", method="GET"):
             response = self.plugin.search_logs()
 
         payload = self._resp(response).get_json()
@@ -481,17 +459,13 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
                 "message": "m2",
             },
         ]
-        with self.app.test_request_context(
-            "/alert-history?limit=1", method="GET"
-        ):
+        with self.app.test_request_context("/alert-history?limit=1", method="GET"):
             response = self.plugin.get_alert_history()
         payload = self._resp(response).get_json()
         self.assertEqual(payload["total"], 2)
         self.assertEqual(len(payload["history"]), 1)
 
-        with self.app.test_request_context(
-            "/alert-history/clear", method="POST"
-        ):
+        with self.app.test_request_context("/alert-history/clear", method="POST"):
             response = self.plugin.clear_alert_history()
         self.assertEqual(self._resp(response).get_json()["status"], "cleared")
         self.assertEqual(self.plugin._alert_history, [])
@@ -549,9 +523,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         self.assertEqual(vars_payload["log_files"], ["a.log", "b.log"])
 
     def test_get_available_log_filenames_handles_list_error(self):
-        with patch(
-            "octoprint_logmonitor.os.listdir", side_effect=OSError("boom")
-        ):
+        with patch("octoprint_logmonitor.os.listdir", side_effect=OSError("boom")):
             result = self.plugin._get_available_log_filenames()
 
         self.assertEqual(result, [])
@@ -577,9 +549,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         values["debug_mode"] = False
         self.plugin._settings = FakeSettings(self.temp_dir, values)
 
-        with self.app.test_request_context(
-            "/debug/frontend", method="POST", json={}
-        ):
+        with self.app.test_request_context("/debug/frontend", method="POST", json={}):
             response = self.plugin.frontend_debug_log()
 
         self.assertEqual(response.get_json()["status"], "debug_disabled")
@@ -706,9 +676,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         values["alerts_enabled"] = False
         self.plugin._settings = FakeSettings(self.temp_dir, values)
 
-        with patch.object(
-            self.plugin, "_stop_alert_monitoring"
-        ) as stop_monitoring:
+        with patch.object(self.plugin, "_stop_alert_monitoring") as stop_monitoring:
             self.plugin._restart_alert_monitoring()
 
         stop_monitoring.assert_called_once()
@@ -786,13 +754,9 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         self.assertEqual(self.plugin._alert_tailers, {})
 
     def test_alert_history_invalid_limit(self):
-        with self.app.test_request_context(
-            "/alert-history?limit=bad", method="GET"
-        ):
+        with self.app.test_request_context("/alert-history?limit=bad", method="GET"):
             result = self.plugin.get_alert_history()
-        status_code = (
-            result[1] if isinstance(result, tuple) else result.status_code
-        )
+        status_code = result[1] if isinstance(result, tuple) else result.status_code
         self.assertEqual(status_code, 400)
 
     def test_start_stream_rejects_invalid_filename(self):
@@ -842,9 +806,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
 
         with self.app.test_request_context("/stream/stop", method="POST"):
             response = self.plugin.stop_stream()
-        self.assertEqual(
-            self._resp(response).get_json()["status"], "not_running"
-        )
+        self.assertEqual(self._resp(response).get_json()["status"], "not_running")
 
     def test_export_results_csv(self):
         self.plugin._searcher = MagicMock()
@@ -878,27 +840,19 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         log_path = Path(self.temp_dir) / "octoprint.log"
         log_path.write_text("line 1")
 
-        with self.app.test_request_context(
-            "/download/octoprint.log", method="GET"
-        ):
+        with self.app.test_request_context("/download/octoprint.log", method="GET"):
             response = self.plugin.download_log_file("octoprint.log")
         self.assertEqual(self._status(response), 200)
-        disposition = self._resp(response).headers.get(
-            "Content-Disposition", ""
-        )
+        disposition = self._resp(response).headers.get("Content-Disposition", "")
         self.assertIn("attachment;", disposition)
 
     def test_download_log_file_rejects_invalid_filename(self):
-        with self.app.test_request_context(
-            "/download/../bad.log", method="GET"
-        ):
+        with self.app.test_request_context("/download/../bad.log", method="GET"):
             response = self.plugin.download_log_file("../bad.log")
         self.assertEqual(self._status(response), 400)
 
     def test_download_log_file_missing(self):
-        with self.app.test_request_context(
-            "/download/missing.log", method="GET"
-        ):
+        with self.app.test_request_context("/download/missing.log", method="GET"):
             response = self.plugin.download_log_file("missing.log")
         self.assertEqual(self._status(response), 404)
 
@@ -925,9 +879,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         self.plugin._settings = FakeSettings(self.temp_dir, values)
         self.plugin._alert_tailers = {"octoprint.log": MagicMock()}
 
-        with self.app.test_request_context(
-            "/alerts/monitor/status", method="GET"
-        ):
+        with self.app.test_request_context("/alerts/monitor/status", method="GET"):
             response = self.plugin.get_alert_monitor_status()
 
         payload = self._resp(response).get_json()
@@ -1135,9 +1087,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
             }
         }
 
-        with patch.object(
-            self.plugin, "_restart_alert_monitoring"
-        ) as restart_mock:
+        with patch.object(self.plugin, "_restart_alert_monitoring") as restart_mock:
             self.plugin.on_settings_save(data)
 
         plugin_data = data["plugins"]["logmonitor"]
@@ -1203,9 +1153,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
             }
             for i in range(MAX_HISTORY_LIMIT + 10)
         ]
-        with self.app.test_request_context(
-            "/alert-history?limit=9999", method="GET"
-        ):
+        with self.app.test_request_context("/alert-history?limit=9999", method="GET"):
             response = self.plugin.get_alert_history()
         payload = self._resp(response).get_json()
         self.assertEqual(len(payload["history"]), MAX_HISTORY_LIMIT)
@@ -1269,9 +1217,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         values.update({"debug_mode": False})
         self.plugin._settings = FakeSettings(self.temp_dir, values)
 
-        with self.app.test_request_context(
-            "/debug/test-entries", method="POST"
-        ):
+        with self.app.test_request_context("/debug/test-entries", method="POST"):
             response = self.plugin.write_debug_test_entries()
 
         payload = self._resp(response).get_json()
@@ -1286,9 +1232,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
             patch.object(
                 self.plugin, "_write_unknown_debug_test_log"
             ) as write_unknown_mock,
-            self.app.test_request_context(
-                "/debug/test-entries", method="POST"
-            ),
+            self.app.test_request_context("/debug/test-entries", method="POST"),
         ):
             response = self.plugin.write_debug_test_entries()
 
@@ -1312,9 +1256,7 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         self.plugin._handle_alert_line(
             {
                 "level": "WARNING",
-                "message": (
-                    "[LogMonitor Debug Test] [WARNING] Warning test entry"
-                ),
+                "message": ("[LogMonitor Debug Test] [WARNING] Warning test entry"),
                 "logger": "octoprint.plugins.logmonitor",
             }
         )

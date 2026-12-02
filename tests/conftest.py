@@ -33,23 +33,13 @@ def _install_fake_octoprint() -> None:
 
             return decorator
 
-    setattr(plugin_mod, "StartupPlugin", type("StartupPlugin", (object,), {}))
-    setattr(
-        plugin_mod,
-        "TemplatePlugin",
-        type("TemplatePlugin", (object,), {}),
+    plugin_mod.StartupPlugin = type("StartupPlugin", (object,), {})
+    plugin_mod.TemplatePlugin = type("TemplatePlugin", (object,), {})
+    plugin_mod.SettingsPlugin = type(
+        "SettingsPlugin", (object,), {"on_settings_save": lambda self, data: data}
     )
-    setattr(
-        plugin_mod,
-        "SettingsPlugin",
-        type(
-            "SettingsPlugin",
-            (object,),
-            {"on_settings_save": lambda self, data: data},
-        ),
-    )
-    setattr(plugin_mod, "AssetPlugin", type("AssetPlugin", (object,), {}))
-    setattr(plugin_mod, "BlueprintPlugin", _DummyBlueprintPlugin)
+    plugin_mod.AssetPlugin = type("AssetPlugin", (object,), {})
+    plugin_mod.BlueprintPlugin = _DummyBlueprintPlugin
 
     octoprint_mod.plugin = plugin_mod  # type: ignore[attr-defined]
     sys.modules["octoprint"] = octoprint_mod
@@ -64,7 +54,7 @@ def _install_fake_octoprint() -> None:
         """No-op stand-in for OctoPrint's @no_firstrun_access decorator."""
         return func
 
-    setattr(server_util_flask_mod, "no_firstrun_access", _no_firstrun_access)
+    server_util_flask_mod.no_firstrun_access = _no_firstrun_access
     # Patchable placeholder used by tests via patch(…"settings")
     server_util_flask_mod.settings = None  # type: ignore[attr-defined]
 

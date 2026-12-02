@@ -32,7 +32,8 @@
                             data-bind="click: function () { return downloadLogFile(selectedLogFile()); }, enable: selectedLogFile() && !downloadInProgress()">
                         {{ _("Download Log") }}
                     </button>
-                    <button class="btn btn-default" data-bind="click: clearDisplay">{{ _("Clear") }}</button>
+                    <button class="btn btn-default"
+                            data-bind="click: clearDisplay">{{ _("Clear") }}</button>
                 </div>
                 <div class="logmonitor-controls-row">
                     <label class="checkbox inline">
@@ -91,7 +92,7 @@
         <div class="logmonitor-search-panel">
             <div class="logmonitor-search-controls">
                 <select class="logmonitor-file-select"
-                        data-bind="value: selectedLogFile, options: availableLogFiles, optionsCaption: '{{ _("Select log file...") }}'">
+                        data-bind="value: selectedLogFile, options: availableLogFiles, optionsCaption: '{{ _('Select log file...') }}'">
                 </select>
                 <input type="text"
                        class="input-block-level"
@@ -124,7 +125,8 @@
                     </label>
                 </div>
                 <button class="btn btn-primary"
-                        data-bind="click: performSearch, enable: !isSearching(), text: searchButtonText"></button>
+                        data-bind="click: performSearch, enable: !isSearching(), text: searchButtonText">
+                </button>
             </div>
             <div class="logmonitor-search-status" data-bind="visible: isSearching">
                 <span class="logmonitor-search-spinner"></span>
@@ -165,9 +167,11 @@
                         <tr data-bind="css: 'logmonitor-level-' + level.toLowerCase()">
                             <td class="logmonitor-search-col-timestamp"
                                 data-bind="text: timestamp || '—'"></td>
-                            <td class="logmonitor-search-col-logger" data-bind="text: logger || '—'"></td>
+                            <td class="logmonitor-search-col-logger"
+                                data-bind="text: logger || '—'"></td>
                             <td class="logmonitor-search-col-level">
-                                <span class="logmonitor-level" data-bind="text: level"></span>
+                                <span class="logmonitor-level"
+                                      data-bind="text: level"></span>
                             </td>
                             <td class="logmonitor-search-col-message">
                                 <span class="logmonitor-message"
@@ -180,7 +184,8 @@
                     <button class="btn btn-small"
                             data-bind="click: previousPage, enable: canGoPrevious">{{ _("Previous") }}</button>
                     <span data-bind="text: paginationInfo"></span>
-                    <button class="btn btn-small" data-bind="click: nextPage, enable: canGoNext">{{ _("Next") }}</button>
+                    <button class="btn btn-small"
+                            data-bind="click: nextPage, enable: canGoNext">{{ _("Next") }}</button>
                 </div>
             </div>
             <div data-bind="visible: searchResults().length === 0 && hasSearched()">
@@ -191,7 +196,8 @@
     <div class="logmonitor-subtab-panel"
          data-bind="visible: activeSubtab() === 'history'">
         <div class="logmonitor-history-controls">
-            <button class="btn btn-small btn-default" data-bind="click: loadAlertHistory">{{ _("Refresh") }}</button>
+            <button class="btn btn-small btn-default"
+                    data-bind="click: loadAlertHistory">{{ _("Refresh") }}</button>
             <button class="btn btn-small btn-danger"
                     data-bind="click: clearAlertHistory, enable: alertHistory().length > 0">
                 {{ _("Clear History") }}
@@ -207,7 +213,8 @@
                  data-bind="css: 'logmonitor-level-' + level.toLowerCase()">
                 <span class="logmonitor-timestamp" data-bind="text: timestamp"></span>
                 <span class="logmonitor-level" data-bind="text: level + ' '"></span>
-                <span class="logmonitor-logger" data-bind="visible: logger, text: logger"></span>
+                <span class="logmonitor-logger"
+                      data-bind="visible: logger, text: logger"></span>
                 <span class="logmonitor-message" data-bind="text: message"></span>
                 <span class="logmonitor-history-source text-muted"
                       data-bind="visible: source_file, text: ' [' + source_file + ']'"></span>

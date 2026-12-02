@@ -55,7 +55,7 @@ $(() => {
         self.debugLog = (message, payload) => {
             if (!self.isDebugMode()) return;
 
-            var body = { message: String(message || "") };
+            var body = {message: String(message || "")};
             if (typeof payload !== "undefined") {
                 body.payload = payload;
             }
@@ -65,7 +65,7 @@ $(() => {
                 method: "POST",
                 data: JSON.stringify(body),
                 contentType: "application/json",
-                dataType: "json",
+                dataType: "json"
             }).fail(() => {
                 // Intentionally silent: never spam browser console for debug logging.
             });
@@ -76,7 +76,7 @@ $(() => {
                 new PNotify({
                     title: "Log Monitor",
                     text: "Enable debug mode first.",
-                    type: "notice",
+                    type: "notice"
                 });
                 return;
             }
@@ -85,7 +85,7 @@ $(() => {
                 url: pluginBaseUrl + "/debug/test-entries",
                 method: "POST",
                 contentType: "application/json",
-                dataType: "json",
+                dataType: "json"
             })
                 .done((response) => {
                     var count =
@@ -95,14 +95,14 @@ $(() => {
                     new PNotify({
                         title: "Log Monitor",
                         text: "Wrote " + count + " debug test entries to OctoPrint log.",
-                        type: "success",
+                        type: "success"
                     });
                 })
                 .fail(() => {
                     new PNotify({
                         title: "Log Monitor",
                         text: "Failed to write debug test entries.",
-                        type: "error",
+                        type: "error"
                     });
                 });
         };
@@ -164,7 +164,7 @@ $(() => {
             WARNING: 0,
             ERROR: 0,
             CRITICAL: 0,
-            UNKNOWN: 0,
+            UNKNOWN: 0
         });
 
         function totalAlerts() {
@@ -211,7 +211,7 @@ $(() => {
                     if (count > 0) {
                         parts.push(level + ": " + count);
                     }
-                },
+                }
             );
             return parts.join(" | ");
         });
@@ -229,7 +229,7 @@ $(() => {
                     if (count > 0) {
                         lines.push(level + ": " + count);
                     }
-                },
+                }
             );
 
             return "Alerts\n" + lines.join("\n");
@@ -273,7 +273,7 @@ $(() => {
             return ngettext(
                 "%(count)s history entry",
                 "%(count)s history entries",
-                count,
+                count
             ).replace("%(count)s", count);
         });
 
@@ -335,7 +335,7 @@ $(() => {
                 var count = self.alertCount();
                 return ngettext("%(count)s alert", "%(count)s alerts", count).replace(
                     "%(count)s",
-                    count,
+                    count
                 );
             }
             return gettext("No alerts");
@@ -379,7 +379,7 @@ $(() => {
 
             select.empty();
             select.append(
-                $('<option value="">' + gettext("Select log file...") + "</option>"),
+                $('<option value="">' + gettext("Select log file...") + "</option>")
             );
 
             fileNames.forEach((name) => {
@@ -474,7 +474,7 @@ $(() => {
                     "):</strong>" +
                     renderLogList(activeLogs) +
                     "</div>" +
-                    "</div>",
+                    "</div>"
             );
         };
 
@@ -494,7 +494,7 @@ $(() => {
             pluginAjax({
                 url: pluginBaseUrl + "/alerts/monitor/status",
                 method: "GET",
-                dataType: "json",
+                dataType: "json"
             })
                 .done((response) => {
                     self.renderAlertMonitorStatus(response);
@@ -502,7 +502,7 @@ $(() => {
                 .fail((xhr) => {
                     self.renderAlertMonitorStatus(
                         null,
-                        (xhr && xhr.statusText) || "request failed",
+                        (xhr && xhr.statusText) || "request failed"
                     );
                 });
         };
@@ -540,7 +540,7 @@ $(() => {
             pluginAjax({
                 url: pluginBaseUrl + "/files",
                 method: "GET",
-                dataType: "json",
+                dataType: "json"
             })
                 .done((response) => {
                     var rawFiles = Array.isArray(response && response.files)
@@ -564,12 +564,12 @@ $(() => {
                     self.debugLog("Failed to load log file list", {
                         status: xhr && xhr.status,
                         responseText: xhr && xhr.responseText,
-                        url: pluginBaseUrl + "/files",
+                        url: pluginBaseUrl + "/files"
                     });
                     new PNotify({
                         title: "Log Monitor",
                         text: "Could not load available log files.",
-                        type: "error",
+                        type: "error"
                     });
                 });
         };
@@ -621,7 +621,7 @@ $(() => {
                 new PNotify({
                     title: "Log Monitor",
                     text: "Please select a log file first",
-                    type: "error",
+                    type: "error"
                 });
                 return;
             }
@@ -632,9 +632,9 @@ $(() => {
             pluginAjax({
                 url: pluginBaseUrl + "/stream/start",
                 method: "POST",
-                data: JSON.stringify({ file: streamFile }),
+                data: JSON.stringify({file: streamFile}),
                 contentType: "application/json",
-                dataType: "json",
+                dataType: "json"
             })
                 .done((response) => {
                     if (opts.isAutoSwitch) {
@@ -663,7 +663,7 @@ $(() => {
                     new PNotify({
                         title: "Stream Error",
                         text: "Failed to start streaming",
-                        type: "error",
+                        type: "error"
                     });
                 })
                 .always(() => {
@@ -676,7 +676,7 @@ $(() => {
                 url: pluginBaseUrl + "/stream/stop",
                 method: "POST",
                 contentType: "application/json",
-                dataType: "json",
+                dataType: "json"
             })
                 .done(() => {
                     clearInterval(flushIntervalId);
@@ -689,7 +689,7 @@ $(() => {
                     new PNotify({
                         title: "Stream Error",
                         text: "Failed to stop streaming",
-                        type: "error",
+                        type: "error"
                     });
                 })
                 .always(() => {
@@ -749,7 +749,7 @@ $(() => {
                     pieces.push(
                         '<mark class="logmonitor-search-highlight">' +
                             escapeHtml(matchedText) +
-                            "</mark>",
+                            "</mark>"
                     );
                     lastIndex = match.index + matchedText.length;
                 }
@@ -806,8 +806,8 @@ $(() => {
                     offset: offset,
                     limit: pageSize,
                     case_sensitive: self.caseSensitive(),
-                    use_regex: self.useRegex(),
-                },
+                    use_regex: self.useRegex()
+                }
             })
                 .done((response) => {
                     self.searchResults(response.results);
@@ -826,12 +826,12 @@ $(() => {
 
                     self.debugLog("Search failed", {
                         status: error && error.status,
-                        responseText: error && error.responseText,
+                        responseText: error && error.responseText
                     });
                     new PNotify({
                         title: "Search Failed",
                         text: message,
-                        type: "error",
+                        type: "error"
                     });
                 })
                 .always(() => {
@@ -843,14 +843,14 @@ $(() => {
         self.previousPage = function () {
             if (self.canGoPrevious()) {
                 self.currentPage(self.currentPage() - 1);
-                self.performSearch({ keepPage: true });
+                self.performSearch({keepPage: true});
             }
         };
 
         self.nextPage = function () {
             if (self.canGoNext()) {
                 self.currentPage(self.currentPage() + 1);
-                self.performSearch({ keepPage: true });
+                self.performSearch({keepPage: true});
             }
         };
 
@@ -860,7 +860,7 @@ $(() => {
                 url: pluginBaseUrl + "/alerts/reset",
                 method: "POST",
                 contentType: "application/json",
-                dataType: "json",
+                dataType: "json"
             }).done(() => {
                 self.alertCounts({
                     DEBUG: 0,
@@ -868,7 +868,7 @@ $(() => {
                     WARNING: 0,
                     ERROR: 0,
                     CRITICAL: 0,
-                    UNKNOWN: 0,
+                    UNKNOWN: 0
                 });
             });
         };
@@ -887,12 +887,12 @@ $(() => {
                 method: "POST",
                 data: JSON.stringify({
                     results: self.searchResults(),
-                    format: safeFormat,
+                    format: safeFormat
                 }),
                 contentType: "application/json",
                 dataType: "text",
                 success: (data) => {
-                    var blob = new Blob([data], { type: "text/plain" });
+                    var blob = new Blob([data], {type: "text/plain"});
                     var url = window.URL.createObjectURL(blob);
                     var link = document.createElement("a");
                     link.href = url;
@@ -903,7 +903,7 @@ $(() => {
                 },
                 error: () => {
                     alert("Failed to export results");
-                },
+                }
             });
         };
 
@@ -926,7 +926,7 @@ $(() => {
             pluginAjax({
                 url: url,
                 method: "GET",
-                xhrFields: { responseType: "blob" },
+                xhrFields: {responseType: "blob"}
             })
                 .done((blob) => {
                     var objectUrl = window.URL.createObjectURL(blob);
@@ -948,7 +948,7 @@ $(() => {
                             title: "Log Monitor",
                             text: detail ? base + ": " + detail : base,
                             type: "error",
-                            hide: false,
+                            hide: false
                         });
                     };
 
@@ -979,7 +979,7 @@ $(() => {
             pluginAjax({
                 url: pluginBaseUrl + "/alert-history",
                 method: "GET",
-                dataType: "json",
+                dataType: "json"
             }).done((response) => {
                 var history = Array.isArray(response && response.history)
                     ? response.history.slice().reverse()
@@ -996,7 +996,7 @@ $(() => {
                 url: pluginBaseUrl + "/alert-history/clear",
                 method: "POST",
                 contentType: "application/json",
-                dataType: "json",
+                dataType: "json"
             }).done(() => {
                 self.alertHistory([]);
             });
@@ -1033,7 +1033,7 @@ $(() => {
                 if (typeof newValue !== "string" || newValue.length === 0) return;
                 if (newValue === self.activeStreamFile()) return;
 
-                self.startStream(newValue, { isAutoSwitch: true });
+                self.startStream(newValue, {isAutoSwitch: true});
             });
 
             if (self.settings.settings.plugins.logmonitor.auto_start_streaming()) {
@@ -1110,7 +1110,7 @@ $(() => {
                 new PNotify({
                     title: "Log Monitor - " + alert.level,
                     text: notificationMessage,
-                    type: pnotifyType,
+                    type: pnotifyType
                 });
             }
         };
@@ -1130,7 +1130,7 @@ $(() => {
         elements: [
             "#tab_plugin_logmonitor",
             "#navbar_plugin_logmonitor",
-            "#sidebar_plugin_logmonitor_wrapper",
-        ],
+            "#sidebar_plugin_logmonitor_wrapper"
+        ]
     });
 });

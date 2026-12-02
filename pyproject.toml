@@ -55,21 +55,3 @@ markers = [
     "smoke: mark test as smoke test",
     "regression: mark test as regression test",
 ]
-
-[tool.black]
-line-length = 79
-
-[tool.pydocstyle]
-convention = "google"
-
-[tool.ruff]
-line-length = 79
-
-[tool.ruff.lint]
-select = ["D"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D"]
-
-[tool.ruff.lint.pydocstyle]
-convention = "google"

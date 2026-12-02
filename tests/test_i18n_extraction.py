@@ -11,9 +11,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-JS_FILE = (
-    REPO_ROOT / "octoprint_logmonitor" / "static" / "js" / "logmonitor.js"
-)
+JS_FILE = REPO_ROOT / "octoprint_logmonitor" / "static" / "js" / "logmonitor.js"
 BABEL_CFG = REPO_ROOT / "babel.cfg"
 
 KEYWORDS = {"gettext": None, "ngettext": (1, 2)}
@@ -24,7 +22,7 @@ def _babel():
     try:
         from babel.messages.extract import extract_javascript
     except ImportError:  # pragma: no cover - babel is a dev dependency
-        raise unittest.SkipTest("Babel not installed")
+        raise unittest.SkipTest("Babel not installed") from None
     return extract_javascript
 
 
@@ -61,9 +59,7 @@ class TestJavaScriptExtraction(unittest.TestCase):
             f'\nvar __probe = gettext("{marker}");\n'.encode()
         )
 
-        rows = list(
-            extract_javascript(io.BytesIO(source), KEYWORDS, [], {"jsx": ""})
-        )
+        rows = list(extract_javascript(io.BytesIO(source), KEYWORDS, [], {"jsx": ""}))
         found = [r for r in rows if r[2] == marker]
         self.assertTrue(
             found,
