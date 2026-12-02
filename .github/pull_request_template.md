@@ -1,18 +1,20 @@
-# Description
+## What and why
 
-## Related Issues
+<!-- What changes and why. Link the issue if there is one: Closes #123 -->
 
-## Type of Change
+## Type of change
 
-- [ ] Bugfix
-- [ ] Feature
-- [ ] Docs
-- [ ] Refactor
-- [ ] Security
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Documentation
+- [ ] Maintenance (refactoring, CI, dependencies)
+
+## How was it tested?
+
+<!-- OctoPrint version, your setup (printer, connection, OS), and what you checked. -->
 
 ## Checklist
 
-- [ ] Description of change
-- [ ] Related issue(s)
-- [ ] Tests added / updated
-- [ ] Documentation updated
+- [ ] New file access goes through the security module (path check, size limit, masking)
+- [ ] New UI strings translated (de)
