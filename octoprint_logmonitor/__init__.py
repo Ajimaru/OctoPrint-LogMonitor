@@ -1748,7 +1748,7 @@ class LogmonitorPlugin(
 # ~~ Plugin metadata
 
 __plugin_name__ = "Log Monitor"
-__plugin_pythoncompat__ = ">=3.9,<4"
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 __plugin_version__ = PLUGIN_VERSION
 __plugin_description__ = (
     "Live log streaming and searching for OctoPrint with severity alerting"

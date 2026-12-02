@@ -92,7 +92,7 @@ compatibility:
   #
   # Plugins that only support Python 2 will not be accepted into the plugin repository.
 
-  python: ">=3.9,<4"
+  python: ">=3.9,<3.16"
 
 # TODO
 # If any of the below attributes apply to your project, uncomment the corresponding lines. This is MANDATORY!

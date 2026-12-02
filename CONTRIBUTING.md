@@ -39,7 +39,7 @@ Open a [feature request](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues)
 
 Requirements:
 
-- Python 3.9+
+- Python 3.9 to 3.15
 - a local OctoPrint environment for manual testing
 
 Recommended setup:
