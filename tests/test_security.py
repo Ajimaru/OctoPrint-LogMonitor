@@ -500,8 +500,7 @@ class TestCatastrophicPatternHeuristic(unittest.TestCase):
         self.assertLess(
             elapsed,
             1.0,
-            f"heuristic took {elapsed:.2f}s on a 50k input; it should be "
-            "linear",
+            f"heuristic took {elapsed:.2f}s on a 50k input; it should be linear",
         )
 
     def test_unbalanced_parentheses_do_not_crash(self):
