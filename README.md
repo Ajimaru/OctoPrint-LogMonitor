@@ -25,9 +25,19 @@
 
 <!-- markdownlint-disable MD033 -->
 <p align="center">
-  <img src="assets/img/live-stream.png" width="400" align="top" alt="Live log stream with colour-coded severity levels">
-  <img src="assets/img/alert-history.png" width="400" align="top" alt="Alert history with the latest warnings and errors">
+  <img src="assets/img/live-stream.png" width="480" alt="Live log stream with colour-coded severity levels">
+  <br>
+  <em>Live Log Stream – follow a log in real time, colour-coded by severity</em>
 </p>
+
+<br>
+
+<p align="center">
+  <img src="assets/img/alert-history.png" width="480" alt="Alert history with the latest warnings and errors">
+  <br>
+  <em>History List – every warning, error and critical entry at a glance</em>
+</p>
+
 <!-- markdownlint-enable MD033 -->
 
 ## Highlights
