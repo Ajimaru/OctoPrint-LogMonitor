@@ -1,13 +1,11 @@
-# Security Policy – OctoPrint Log Monitor
+# Security Policy
 
-## Supported Versions
+## Supported versions
 
-Security fixes are provided for the latest released version. We recommend
-always running the most recent release where possible.
+Security fixes are provided for the latest released version. Please make sure
+you are running the most recent release before reporting an issue.
 
----
-
-## Assumptions & Scope
+## Security model
 
 The OctoPrint Log Monitor plugin reads log files produced by OctoPrint and
 streams their content to authenticated users through OctoPrint's existing
@@ -26,9 +24,7 @@ web interface. The following security assumptions apply:
   common sensitive patterns (API keys, passwords, emails) before they reach
   the browser, but it is not a substitute for proper access control.
 
----
-
-## Built-in Security Controls
+### Built-in security controls
 
 | Control                       | Details                                                                                                                                                                                                                                                                                                           |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,9 +37,7 @@ web interface. The following security assumptions apply:
 | **Audit logging**             | Path traversal attempts, rate-limit violations, and invalid filename submissions are logged as `[SECURITY]` events in OctoPrint's server log.                                                                                                                                                                     |
 | **Thread safety**             | Shared state (alert counters, alert history, tailer references) is protected by `threading.Lock()` instances to prevent race conditions.                                                                                                                                                                          |
 
----
-
-## Known Limitations
+### Known limitations
 
 - **No per-user access control beyond OctoPrint roles.** Any authenticated
   OctoPrint user who can reach the plugin's API can read any log file in
@@ -57,40 +51,38 @@ web interface. The following security assumptions apply:
   detect all possible sensitive values. Do not rely on masking as the sole
   protection for highly confidential log data.
 
----
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+**Please do not open a public GitHub issue for security vulnerabilities.**
 
-If you believe you have found a security vulnerability in OctoPrint Log
-Monitor, please **do not open a public GitHub issue**.
+Report it privately through GitHub's
+[private vulnerability reporting](https://github.com/Ajimaru/OctoPrint-LogMonitor/security/advisories/new)
+or by email to **ajimaru_gdr [at] pm [dot] me**. Include:
 
-Report vulnerabilities by emailing:
+- A description of the vulnerability and its potential impact.
+- Steps to reproduce or a proof-of-concept (if safe to share).
+- Any suggested mitigations you are aware of.
 
-> **ajimaru_gdr [at] pm [dot] me**
+You will receive an acknowledgement of your report, followed by a status update
+once it has been reviewed. If the issue is confirmed, a patch and coordinated
+disclosure will follow as quickly as possible.
 
-Please include:
+## Scope
 
-1. A clear description of the vulnerability and its potential impact.
-2. Reproduction steps (version, configuration, request/response details).
-3. Any suggested mitigations you may have identified.
+Issues in scope for this project:
 
-We will review and respond to reports as soon as we reasonably can, and aim
-to address confirmed issues in a future release. We will credit reporters in
-the changelog unless they prefer to remain anonymous.
-
-### Scope
-
-In-scope for vulnerability reports:
-
-- Path traversal / arbitrary file read
-- Authentication bypass
-- Denial of service via resource exhaustion
-- Information disclosure (internal paths, stack traces, sensitive data)
-- Injection attacks, including regex denial-of-service (ReDoS) and OS command injection
+- Path traversal or arbitrary file read.
+- Authentication bypasses.
+- Denial of service via resource exhaustion.
+- Information disclosure (internal paths, stack traces, sensitive data).
+- Injection attacks, including regex denial of service (ReDoS) and OS command
+  injection.
 
 Out of scope:
 
-- Vulnerabilities in OctoPrint itself (report to the OctoPrint project)
-- Issues that require physical access to the host machine
-- Social-engineering attacks
-- Vulnerabilities in third-party dependencies (report to the respective maintainers)
+- Vulnerabilities in OctoPrint itself — please report those to the
+  [OctoPrint project](https://github.com/OctoPrint/OctoPrint/security).
+- Issues that require physical access to the host machine.
+- Social-engineering attacks.
+- Vulnerabilities in third-party dependencies — please report those to their
+  maintainers.
