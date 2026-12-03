@@ -121,9 +121,7 @@ def is_safe_path(base_dir: str, filename: str) -> bool:
     try:
         abs_base = os.path.realpath(os.path.abspath(base_dir))
         # Join base with the user-supplied name and resolve
-        candidate = os.path.realpath(
-            os.path.abspath(os.path.join(abs_base, filename))
-        )
+        candidate = os.path.realpath(os.path.abspath(os.path.join(abs_base, filename)))
         # Candidate must start with base followed by a separator, OR equal base
         # itself
         return candidate == abs_base or candidate.startswith(abs_base + os.sep)
@@ -230,12 +228,8 @@ def validate_severity_levels(
     """
     if not levels:
         return [], []
-    valid = [
-        lvl.upper() for lvl in levels if lvl.upper() in VALID_SEVERITY_LEVELS
-    ]
-    invalid = [
-        lvl for lvl in levels if lvl.upper() not in VALID_SEVERITY_LEVELS
-    ]
+    valid = [lvl.upper() for lvl in levels if lvl.upper() in VALID_SEVERITY_LEVELS]
+    invalid = [lvl for lvl in levels if lvl.upper() not in VALID_SEVERITY_LEVELS]
     return valid, invalid
 
 
@@ -335,9 +329,7 @@ class RateLimiter:
     def _cleanup_locked(self, now: float) -> None:
         """Prune expired entries; caller must hold ``self._lock``."""
         for key in list(self._clients.keys()):
-            remaining = [
-                t for t in self._clients[key] if now - t < self._period
-            ]
+            remaining = [t for t in self._clients[key] if now - t < self._period]
             if remaining:
                 self._clients[key] = remaining
             else:
@@ -506,6 +498,4 @@ def search_with_timeout(pattern: Any, text: str) -> bool:
         return bool(pattern.search(text, timeout=REGEX_TIMEOUT_SECONDS))
     except TimeoutError as exc:
         # regex>=2022 raises the builtin TimeoutError on expiry.
-        raise PatternTimeoutError(
-            "Search pattern exceeded its time budget"
-        ) from exc
+        raise PatternTimeoutError("Search pattern exceeded its time budget") from exc

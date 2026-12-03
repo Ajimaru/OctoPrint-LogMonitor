@@ -216,9 +216,7 @@ class TestLogSearcher(unittest.TestCase):
 
         self.assertEqual(result["total"], 1)
         self.assertEqual(result["results"][0]["level"], "WARNING")
-        self.assertEqual(
-            result["results"][0]["logger"], "octoprint.plugins.logmonitor"
-        )
+        self.assertEqual(result["results"][0]["logger"], "octoprint.plugins.logmonitor")
 
         compact_file.unlink()
 
@@ -439,9 +437,7 @@ class TestRegexDoSProtection(unittest.TestCase):
 
     def test_literal_search_unaffected(self):
         """Literal search of regex metacharacters stays safe and exact."""
-        result = self.searcher.search(
-            str(self.log_file), query="(x+)+$", use_regex=False
-        )
+        result = self.searcher.search(str(self.log_file), query="(x+)+$", use_regex=False)
         self.assertNotIn("error", result)
         self.assertEqual(result["total"], 0)
 
@@ -479,7 +475,5 @@ class TestRegexDoSProtection(unittest.TestCase):
 
     def test_no_truncation_flag_for_small_files(self):
         """Normal-sized searches must not advertise truncation."""
-        result = self.searcher.search(
-            str(self.log_file), query="ERROR", use_regex=False
-        )
+        result = self.searcher.search(str(self.log_file), query="ERROR", use_regex=False)
         self.assertNotIn("truncated", result)

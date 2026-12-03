@@ -178,7 +178,8 @@
                         class="input-large"
                         multiple="multiple"
                         size="6"
-                        data-bind="selectedOptions: settings.plugins.logmonitor.alerts_monitored_logs"></select>
+                        data-bind="selectedOptions: settings.plugins.logmonitor.alerts_monitored_logs">
+                </select>
                 <span class="help-block">{{ _("These logs are monitored for severity triggers even when no live stream is open.") }}</span>
             </div>
         </div>
@@ -188,7 +189,8 @@
                 <div class="logmonitor-monitor-status">
                     <span id="settings_plugin_logmonitor_alert_monitor_status_badge"
                           class="badge badge-info">{{ _("Unknown") }}</span>
-                    <div id="settings_plugin_logmonitor_alert_monitor_status" class="muted">{{ _("Status not loaded yet.") }}</div>
+                    <div id="settings_plugin_logmonitor_alert_monitor_status"
+                         class="muted">{{ _("Status not loaded yet.") }}</div>
                 </div>
                 <button id="settings_plugin_logmonitor_alert_monitor_refresh"
                         type="button"

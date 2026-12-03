@@ -1,19 +1,18 @@
 ---
+# Paths Codacy does not analyse; shared by all plugins.
 exclude_paths:
-  - ".codacy/**"
   - "tests/**"
-  - "build/**"
-  - ".cache/**"
-  - ".venv-*/**"
-  - "**/site-packages/**"
-  - "OctoPrint_LogMonitor.egg-info/**"
+  - "**/test/**"
+  - "docs/**"
+  - "scripts/**"
   - "translations/**"
-  - ".venv/**"
-  - "eslint.config.mjs"
-  # CSS is excluded from Codacy: its server-side Stylelint profile is
-  # misconfigured (it references non-existent "scss_*"-prefixed rules, which
-  # fail to load and report as errors on line 1), and the remaining findings
-  # are pure style/notation preferences that conflict with our actual CSS
-  # formatter (Prettier, run via pre-commit) and with deliberate
-  # browser-compatibility choices (rgba()/max-width over modern syntax).
+  - "**/translations/**"
+  - "archive/**"
+  - "3rdPartySoftware/**"
+  - "**/vendor/**"
+  - "**/*.min.js"
+  - "**/*.min.css"
   - "**/*.css"
+
+# Codacy's server-side Stylelint profile reports broken "scss_*" rules and
+# style nits that contradict Prettier, so CSS is excluded above.

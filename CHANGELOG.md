@@ -1,6 +1,4 @@
 # Changelog
 
-All notable changes to this project are documented in this file.
-
-For the detailed history of published versions, see the
-[GitHub releases](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases).
+See the releases on GitHub for detailed changelogs:
+[https://github.com/Ajimaru/OctoPrint-LogMonitor/releases](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)

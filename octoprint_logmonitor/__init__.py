@@ -12,13 +12,14 @@ import logging
 import os
 import threading
 from datetime import datetime
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import Any, Literal
 
 import flask
 import octoprint.plugin
 from octoprint.server.util.flask import no_firstrun_access
 
-from ._version import VERSION as PLUGIN_VERSION
 from .log_searcher import LogSearcher
 from .log_tailer import LogTailer
 from .security import (
@@ -36,6 +37,12 @@ from .security import (
 
 # pylint: disable=broad-except,global-statement,too-many-lines
 # intentional: plugin handlers must not crash OctoPrint
+
+# Version lives in pyproject.toml; read it back from the package metadata.
+try:
+    PLUGIN_VERSION = _pkg_version("OctoPrint-LogMonitor")
+except PackageNotFoundError:
+    PLUGIN_VERSION = "0.0.0+unknown"
 
 
 # Error codes returned by ``_resolve_log_path``.
@@ -164,9 +171,7 @@ class LogmonitorPlugin(
                     else:
                         self._logger.warning("Failed to auto-start streaming")
                 else:
-                    self._logger.warning(
-                        f"Default log file not found: {filepath}"
-                    )
+                    self._logger.warning(f"Default log file not found: {filepath}")
             except Exception as e:
                 self._logger.error(f"Error auto-starting stream: {e}")
 
@@ -189,9 +194,7 @@ class LogmonitorPlugin(
                 if tailer.is_running():
                     tailer.stop()
             except Exception as e:
-                self._logger.error(
-                    f"Error stopping tailer for {filename}: {e}"
-                )
+                self._logger.error(f"Error stopping tailer for {filename}: {e}")
 
         self._active_tailers.clear()
         self._stop_alert_monitoring()
@@ -215,23 +218,14 @@ class LogmonitorPlugin(
                                 parsed = default
                         plugin_data[key] = min(maximum, max(minimum, parsed))
 
-                    raw_interval_seconds = plugin_data.get(
-                        "stream_poll_interval_s"
-                    )
-                    raw_interval_ms = plugin_data.get(
-                        "stream_poll_interval_ms"
-                    )
+                    raw_interval_seconds = plugin_data.get("stream_poll_interval_s")
+                    raw_interval_ms = plugin_data.get("stream_poll_interval_ms")
 
                     # Backward compatibility: convert legacy milliseconds
                     # setting.
-                    if (
-                        raw_interval_seconds is None
-                        and raw_interval_ms is not None
-                    ):
+                    if raw_interval_seconds is None and raw_interval_ms is not None:
                         try:
-                            raw_interval_seconds = (
-                                float(raw_interval_ms) / 1000.0
-                            )
+                            raw_interval_seconds = float(raw_interval_ms) / 1000.0
                         except (TypeError, ValueError):
                             raw_interval_seconds = 5.0
 
@@ -251,15 +245,11 @@ class LogmonitorPlugin(
                     clamp_int_setting("max_stream_lines", 500, 100, 10000)
                     clamp_int_setting("search_page_size", 50, 10, 500)
                     # Keep in sync with the runtime cap (MAX_HISTORY_LIMIT).
-                    clamp_int_setting(
-                        "max_alert_history", 100, 10, MAX_HISTORY_LIMIT
-                    )
+                    clamp_int_setting("max_alert_history", 100, 10, MAX_HISTORY_LIMIT)
 
                     alerts_enabled = plugin_data.get("alerts_enabled")
                     if isinstance(alerts_enabled, str):
-                        plugin_data[
-                            "alerts_enabled"
-                        ] = alerts_enabled.lower() in {
+                        plugin_data["alerts_enabled"] = alerts_enabled.lower() in {
                             "1",
                             "true",
                             "yes",
@@ -403,9 +393,7 @@ class LogmonitorPlugin(
         try:
             return [filename for filename, _ in self._list_log_files()]
         except Exception as e:
-            self._logger.error(
-                f"Error listing log filenames for template vars: {e}"
-            )
+            self._logger.error(f"Error listing log filenames for template vars: {e}")
             return []
 
     def _get_stream_poll_interval_seconds(self) -> float:
@@ -435,9 +423,7 @@ class LogmonitorPlugin(
             log_dir = self._get_logs_base_folder()
 
             if not os.path.exists(log_dir):
-                return flask.jsonify(
-                    {"files": [], "error": "Log directory not found"}
-                )
+                return flask.jsonify({"files": [], "error": "Log directory not found"})
 
             files = [
                 {
@@ -456,8 +442,7 @@ class LogmonitorPlugin(
                 flask.jsonify(
                     {
                         "files": [],
-                        "error": "Failed to list log files."
-                        " See server log for details.",
+                        "error": "Failed to list log files. See server log for details.",
                     }
                 ),
                 500,
@@ -476,9 +461,7 @@ class LogmonitorPlugin(
                     f"Search rate limit exceeded for {client_ip}",
                 )
                 return (
-                    flask.jsonify(
-                        {"error": "Too many requests. Please slow down."}
-                    ),
+                    flask.jsonify({"error": "Too many requests. Please slow down."}),
                     429,
                 )
 
@@ -489,12 +472,9 @@ class LogmonitorPlugin(
             query = flask.request.args.get("query", "")
             raw_levels = flask.request.args.getlist("levels")
             case_sensitive = (
-                flask.request.args.get("case_sensitive", "false").lower()
-                == "true"
+                flask.request.args.get("case_sensitive", "false").lower() == "true"
             )
-            use_regex = (
-                flask.request.args.get("use_regex", "false").lower() == "true"
-            )
+            use_regex = flask.request.args.get("use_regex", "false").lower() == "true"
 
             # Validate and clamp offset / limit
             try:
@@ -506,9 +486,7 @@ class LogmonitorPlugin(
                 limit = int(flask.request.args.get("limit", default_limit))
             except (ValueError, TypeError):
                 return (
-                    flask.jsonify(
-                        {"error": "offset and limit must be integers"}
-                    ),
+                    flask.jsonify({"error": "offset and limit must be integers"}),
                     400,
                 )
 
@@ -523,8 +501,7 @@ class LogmonitorPlugin(
                     flask.jsonify(
                         {
                             "error": (
-                                "Invalid severity level(s): "
-                                f"{', '.join(invalid_levels)}"
+                                f"Invalid severity level(s): {', '.join(invalid_levels)}"
                             )
                         }
                     ),
@@ -541,13 +518,9 @@ class LogmonitorPlugin(
 
             # --- File-size guard ---
             if not check_file_size(filepath):
-                self._logger.warning(
-                    f"Search rejected: file too large: {filename}"
-                )
+                self._logger.warning(f"Search rejected: file too large: {filename}")
                 return (
-                    flask.jsonify(
-                        {"error": "Log file is too large to process"}
-                    ),
+                    flask.jsonify({"error": "Log file is too large to process"}),
                     413,
                 )
 
@@ -570,9 +543,7 @@ class LogmonitorPlugin(
         except Exception as e:
             self._logger.error(f"Error searching logs: {e}")
             return (
-                flask.jsonify(
-                    {"error": "Search failed. See server log for details."}
-                ),
+                flask.jsonify({"error": "Search failed. See server log for details."}),
                 500,
             )
 
@@ -582,14 +553,10 @@ class LogmonitorPlugin(
         """Start or switch log streaming."""
         try:
             data = flask.request.get_json(silent=True) or {}
-            filename = data.get(
-                "file", self._settings.get(["default_log_file"])
-            )
+            filename = data.get("file", self._settings.get(["default_log_file"]))
 
             # --- Filename / path validation ---
-            filepath, err_code = self._resolve_log_path(
-                filename, "stream/start"
-            )
+            filepath, err_code = self._resolve_log_path(filename, "stream/start")
             if filepath is None:
                 if err_code is None:
                     return flask.jsonify({"error": "internal error"}), 500
@@ -598,13 +565,9 @@ class LogmonitorPlugin(
 
             # --- File-size guard ---
             if not check_file_size(filepath):
-                self._logger.warning(
-                    f"Stream rejected: file too large: {filename}"
-                )
+                self._logger.warning(f"Stream rejected: file too large: {filename}")
                 return (
-                    flask.jsonify(
-                        {"error": "Log file is too large to stream"}
-                    ),
+                    flask.jsonify({"error": "Log file is too large to stream"}),
                     413,
                 )
 
@@ -632,9 +595,7 @@ class LogmonitorPlugin(
 
                 # Send initial lines
                 initial_lines_count = 100  # Default
-                initial_lines = self._tailer.get_last_n_lines(
-                    initial_lines_count
-                )
+                initial_lines = self._tailer.get_last_n_lines(initial_lines_count)
 
                 return flask.jsonify(
                     {
@@ -653,10 +614,7 @@ class LogmonitorPlugin(
             self._logger.error(f"Error starting stream: {e}")
             return (
                 flask.jsonify(
-                    {
-                        "error": "Failed to start streaming."
-                        " See server log for details."
-                    }
+                    {"error": "Failed to start streaming. See server log for details."}
                 ),
                 500,
             )
@@ -686,9 +644,7 @@ class LogmonitorPlugin(
             self._logger.error(f"Error stopping stream: {e}")
             return flask.jsonify({"error": "Failed to stop stream"}), 500
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/stream/multi/start", methods=["POST"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/stream/multi/start", methods=["POST"])
     @no_firstrun_access
     def start_multi_stream(self):
         """Start streaming multiple log files simultaneously."""
@@ -702,9 +658,7 @@ class LogmonitorPlugin(
             # Hard cap: prevent absurdly large file lists
             if len(files) > 20:
                 return (
-                    flask.jsonify(
-                        {"error": "Too many files specified (max 20)"}
-                    ),
+                    flask.jsonify({"error": "Too many files specified (max 20)"}),
                     400,
                 )
 
@@ -713,18 +667,12 @@ class LogmonitorPlugin(
 
             for filename in files:
                 # Validate filename and path
-                filepath, err_code = self._resolve_log_path(
-                    filename, "multi-stream"
-                )
+                filepath, err_code = self._resolve_log_path(filename, "multi-stream")
                 if filepath is None:
                     if err_code is None:
                         return flask.jsonify({"error": "internal error"}), 500
                     msg = _LOG_PATH_ERRORS[err_code][0]
-                    label = (
-                        filename
-                        if isinstance(filename, str)
-                        else str(filename)
-                    )
+                    label = filename if isinstance(filename, str) else str(filename)
                     failed_files.append({"file": label, "error": msg})
                     continue
 
@@ -772,9 +720,7 @@ class LogmonitorPlugin(
                     self._active_tailers[filename] = tailer
                     started_files.append(filename)
                 else:
-                    failed_files.append(
-                        {"file": filename, "error": "Failed to start"}
-                    )
+                    failed_files.append({"file": filename, "error": "Failed to start"})
 
             if started_files:
                 self._ensure_flush_timer()
@@ -795,9 +741,7 @@ class LogmonitorPlugin(
                 500,
             )
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/stream/multi/stop", methods=["POST"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/stream/multi/stop", methods=["POST"])
     @no_firstrun_access
     def stop_multi_stream(self):
         """Stop streaming specific log files."""
@@ -828,9 +772,7 @@ class LogmonitorPlugin(
                 stopped_files = []
                 for filename in files:
                     # Only allow plain string filenames; ignore others silently
-                    if not isinstance(filename, str) or not validate_filename(
-                        filename
-                    ):
+                    if not isinstance(filename, str) or not validate_filename(filename):
                         continue
                     if filename in self._active_tailers:
                         try:
@@ -838,9 +780,7 @@ class LogmonitorPlugin(
                             del self._active_tailers[filename]
                             stopped_files.append(filename)
                         except Exception as e:
-                            self._logger.error(
-                                f"Error stopping {filename}: {e}"
-                            )
+                            self._logger.error(f"Error stopping {filename}: {e}")
 
                 self._stop_flush_timer_if_idle()
                 return flask.jsonify(
@@ -869,9 +809,7 @@ class LogmonitorPlugin(
             self._logger.error(f"Error resetting alerts: {e}")
             return flask.jsonify({"error": "Failed to reset alerts"}), 500
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/debug/frontend", methods=["POST"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/debug/frontend", methods=["POST"])
     @no_firstrun_access
     def frontend_debug_log(self):
         """Write frontend debug events into OctoPrint server logs."""
@@ -892,9 +830,7 @@ class LogmonitorPlugin(
             payload_text = ""
             if payload is not None:
                 try:
-                    payload_text = json.dumps(
-                        payload, ensure_ascii=True, default=str
-                    )
+                    payload_text = json.dumps(payload, ensure_ascii=True, default=str)
                 except TypeError:
                     payload_text = str(payload)
                 payload_text = payload_text[:2000]
@@ -906,9 +842,7 @@ class LogmonitorPlugin(
                     f" | ip={client_ip} | payload={payload_text}"
                 )
             else:
-                self._logger.debug(
-                    f"[Frontend Debug] {message} | ip={client_ip}"
-                )
+                self._logger.debug(f"[Frontend Debug] {message} | ip={client_ip}")
 
             return flask.jsonify({"status": "logged"})
 
@@ -916,9 +850,7 @@ class LogmonitorPlugin(
             self._logger.error(f"Error writing frontend debug log: {e}")
             return flask.jsonify({"error": "Failed to write debug log"}), 500
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/debug/test-entries", methods=["POST"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/debug/test-entries", methods=["POST"])
     @no_firstrun_access
     def write_debug_test_entries(self):
         """Write one test entry per severity category into OctoPrint logs."""
@@ -981,10 +913,7 @@ class LogmonitorPlugin(
             format_type = data.get("format", "csv").lower()
 
             # Guard against excessively large export payloads
-            if (
-                not isinstance(results, list)
-                or len(results) > MAX_SEARCH_LIMIT
-            ):
+            if not isinstance(results, list) or len(results) > MAX_SEARCH_LIMIT:
                 return (
                     flask.jsonify(
                         {
@@ -1015,18 +944,14 @@ class LogmonitorPlugin(
             return flask.Response(
                 content,
                 mimetype=mimetype,
-                headers={
-                    "Content-Disposition": (f"attachment;filename={filename}")
-                },
+                headers={"Content-Disposition": (f"attachment;filename={filename}")},
             )
 
         except Exception as e:
             self._logger.error(f"Error exporting results: {e}")
             return flask.jsonify({"error": "Export failed"}), 500
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/download/<path:filename>", methods=["GET"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/download/<path:filename>", methods=["GET"])
     @no_firstrun_access
     def download_log_file(self, filename):
         """Download a log file directly."""
@@ -1058,8 +983,7 @@ class LogmonitorPlugin(
                     flask.jsonify(
                         {
                             "error": (
-                                f"File is too large to download "
-                                f"(limit {size_mb} MiB)"
+                                f"File is too large to download (limit {size_mb} MiB)"
                             )
                         }
                     ),
@@ -1117,9 +1041,7 @@ class LogmonitorPlugin(
                 500,
             )
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/alert-history/clear", methods=["POST"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/alert-history/clear", methods=["POST"])
     @no_firstrun_access
     def clear_alert_history(self):
         """Clear alert history."""
@@ -1136,9 +1058,7 @@ class LogmonitorPlugin(
                 500,
             )
 
-    @octoprint.plugin.BlueprintPlugin.route(
-        "/alerts/monitor/status", methods=["GET"]
-    )
+    @octoprint.plugin.BlueprintPlugin.route("/alerts/monitor/status", methods=["GET"])
     @no_firstrun_access
     def get_alert_monitor_status(self):
         """Return current alert-monitor configuration and active files."""
@@ -1156,9 +1076,7 @@ class LogmonitorPlugin(
         except Exception as e:
             self._logger.error(f"Error getting alert monitor status: {e}")
             return (
-                flask.jsonify(
-                    {"error": "Failed to retrieve alert monitor status"}
-                ),
+                flask.jsonify({"error": "Failed to retrieve alert monitor status"}),
                 500,
             )
 
@@ -1212,9 +1130,7 @@ class LogmonitorPlugin(
                 if isinstance(candidate, str) and candidate:
                     candidates.append(candidate)
             except Exception as e:
-                self._logger.debug(
-                    "global_get_basefolder('logs') lookup failed: %s", e
-                )
+                self._logger.debug("global_get_basefolder('logs') lookup failed: %s", e)
 
         base_folder_getter = getattr(self._settings, "getBaseFolder", None)
         if callable(base_folder_getter):
@@ -1235,13 +1151,9 @@ class LogmonitorPlugin(
                     if isinstance(candidate, str) and candidate:
                         noarg_base_folder = candidate
                 except Exception as e:
-                    self._logger.debug(
-                        "getBaseFolder() fallback failed: %s", e
-                    )
+                    self._logger.debug("getBaseFolder() fallback failed: %s", e)
             except Exception as e:
-                self._logger.debug(
-                    "getBaseFolder('logs') lookup failed: %s", e
-                )
+                self._logger.debug("getBaseFolder('logs') lookup failed: %s", e)
 
         try:
             # pylint: disable=import-outside-toplevel
@@ -1255,9 +1167,7 @@ class LogmonitorPlugin(
                 if isinstance(candidate, str) and candidate:
                     candidates.append(candidate)
         except Exception as e:
-            self._logger.debug(
-                "octoprint.settings fallback lookup failed: %s", e
-            )
+            self._logger.debug("octoprint.settings fallback lookup failed: %s", e)
 
         for candidate in candidates:
             if os.path.isdir(candidate):
@@ -1269,8 +1179,7 @@ class LogmonitorPlugin(
 
         if noarg_base_folder:
             self._logger.debug(
-                "Skipping no-arg getBaseFolder() result"
-                " for log resolution: %s",
+                "Skipping no-arg getBaseFolder() result for log resolution: %s",
                 noarg_base_folder,
             )
 
@@ -1326,17 +1235,10 @@ class LogmonitorPlugin(
             log_dir = self._get_logs_base_folder()
             filepath = os.path.join(log_dir, "octoprint.log")
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S,%f")[:-3]
-            with open(
-                filepath, "a", encoding="utf-8", errors="replace"
-            ) as handle:
-                handle.write(
-                    f"{timestamp} - {self._logger.name}"
-                    f" - UNKNOWN - {message}\n"
-                )
+            with open(filepath, "a", encoding="utf-8", errors="replace") as handle:
+                handle.write(f"{timestamp} - {self._logger.name} - UNKNOWN - {message}\n")
         except OSError as e:
-            self._logger.error(
-                f"Failed to write UNKNOWN debug test log entry: {e}"
-            )
+            self._logger.error(f"Failed to write UNKNOWN debug test log entry: {e}")
 
     def _has_active_streams(self) -> bool:
         """Return True while any UI-facing tailer is delivering lines."""
@@ -1350,9 +1252,7 @@ class LogmonitorPlugin(
         with self._flush_timer_lock:
             if self._flush_timer is not None:
                 self._flush_timer.cancel()
-            self._flush_timer = threading.Timer(
-                interval, self._flush_line_buffer
-            )
+            self._flush_timer = threading.Timer(interval, self._flush_line_buffer)
             self._flush_timer.daemon = True
             self._flush_timer.start()
 
@@ -1412,9 +1312,7 @@ class LogmonitorPlugin(
     def _get_alert_monitor_files(self):
         """Resolve list of log files that should drive severity alerts."""
         log_dir = self._get_logs_base_folder()
-        mode = (
-            self._settings.get(["alerts_monitor_mode"]) or "selected"
-        ).lower()
+        mode = (self._settings.get(["alerts_monitor_mode"]) or "selected").lower()
 
         if mode == "all":
             configured = self._get_available_log_filenames()
@@ -1479,13 +1377,9 @@ class LogmonitorPlugin(
         settings_snapshot = {
             "alerts_enabled": bool(self._settings.get(["alerts_enabled"])),
             "severity_triggers": normalized_triggers,
-            "alert_history_enabled": bool(
-                self._settings.get(["alert_history_enabled"])
-            ),
+            "alert_history_enabled": bool(self._settings.get(["alert_history_enabled"])),
             "max_alert_history": max_alert_history,
-            "enable_notifications": bool(
-                self._settings.get(["enable_notifications"])
-            ),
+            "enable_notifications": bool(self._settings.get(["enable_notifications"])),
         }
 
         with self._runtime_settings_lock:
@@ -1568,9 +1462,7 @@ class LogmonitorPlugin(
                 if tailer.is_running():
                     tailer.stop()
             except Exception as e:
-                self._logger.error(
-                    f"Error stopping alert monitor for {filename}: {e}"
-                )
+                self._logger.error(f"Error stopping alert monitor for {filename}: {e}")
         self._alert_tailers.clear()
 
     def _restart_alert_monitoring(self):
@@ -1578,16 +1470,12 @@ class LogmonitorPlugin(
         self._stop_alert_monitoring()
 
         if not self._settings.get(["alerts_enabled"]):
-            self._logger.info(
-                "Alert monitor disabled: alerts are globally disabled"
-            )
+            self._logger.info("Alert monitor disabled: alerts are globally disabled")
             return
 
         files = self._get_alert_monitor_files()
         if not files:
-            self._logger.info(
-                "Alert monitor disabled: no valid log files configured"
-            )
+            self._logger.info("Alert monitor disabled: no valid log files configured")
             return
 
         log_dir = self._get_logs_base_folder()
@@ -1612,9 +1500,7 @@ class LogmonitorPlugin(
             if tailer.start():
                 self._alert_tailers[filename] = tailer
             else:
-                self._logger.warning(
-                    f"Failed to start alert monitor for {filename}"
-                )
+                self._logger.warning(f"Failed to start alert monitor for {filename}")
 
         self._logger.info(
             f"Alert monitor active for {len(self._alert_tailers)} log file(s)"
@@ -1635,9 +1521,7 @@ class LogmonitorPlugin(
                 return
 
             with self._alert_lock:
-                self._alert_counts[level] = (
-                    self._alert_counts.get(level, 0) + 1
-                )
+                self._alert_counts[level] = self._alert_counts.get(level, 0) + 1
 
                 if runtime_settings["alert_history_enabled"]:
                     alert_entry = {
@@ -1651,9 +1535,7 @@ class LogmonitorPlugin(
 
                     max_history = runtime_settings["max_alert_history"]
                     if len(self._alert_history) > max_history:
-                        self._alert_history = self._alert_history[
-                            -max_history:
-                        ]
+                        self._alert_history = self._alert_history[-max_history:]
 
             self._plugin_manager.send_plugin_message(
                 self._identifier,
@@ -1662,9 +1544,7 @@ class LogmonitorPlugin(
                     "level": level,
                     "count": self._alert_counts[level],
                     "message": parsed_line.get("message", ""),
-                    "notification_enabled": runtime_settings[
-                        "enable_notifications"
-                    ],
+                    "notification_enabled": runtime_settings["enable_notifications"],
                     "source_file": parsed_line.get("_source_file", ""),
                 },
             )
@@ -1695,9 +1575,7 @@ class LogmonitorPlugin(
             # Optionally mask sensitive data before sending to frontend
             if self._settings.get(["mask_log_content"]):
                 masked = dict(parsed_line)
-                masked["message"] = mask_sensitive_data(
-                    masked.get("message", "")
-                )
+                masked["message"] = mask_sensitive_data(masked.get("message", ""))
                 masked["raw"] = mask_sensitive_data(masked.get("raw", ""))
                 send_line = masked
             else:
@@ -1730,6 +1608,20 @@ class LogmonitorPlugin(
                 "user": "Ajimaru",
                 "repo": "OctoPrint-LogMonitor",
                 "current": self._plugin_version,
+                # Pre-releases are offered only on the pre-release channel; its key must
+                # differ from the stable branch, or OctoPrint treats the channel as stable.
+                "stable_branch": {
+                    "name": "Stable",
+                    "branch": "main",
+                    "commitish": ["main"],
+                },
+                "prerelease_branches": [
+                    {
+                        "name": "Pre-release",
+                        "branch": "prerelease",
+                        "commitish": ["main", "dev"],
+                    }
+                ],
                 "pip": (
                     "https://github.com/Ajimaru/OctoPrint-LogMonitor"
                     "/archive/{target_version}.zip"
@@ -1741,7 +1633,7 @@ class LogmonitorPlugin(
 # ~~ Plugin metadata
 
 __plugin_name__ = "Log Monitor"
-__plugin_pythoncompat__ = ">=3.9,<4"
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 __plugin_version__ = PLUGIN_VERSION
 __plugin_description__ = (
     "Live log streaming and searching for OctoPrint with severity alerting"

@@ -41,13 +41,8 @@ Thumbs.db
 .venv/
 venv/
 env/
-.logs/
 .coverage
-.venv-octoprint-*/
-.development/
 .cache/
-.githooks/
-.pre-commit-config.yaml
 .octoprint-*/
 
 # Local-only lint config
