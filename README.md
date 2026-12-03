@@ -1,55 +1,53 @@
-<!-- markdownlint-disable MD041 MD033 -->
+<!-- markdownlint-disable MD033 MD041 -->
 <p align="center">
-  <img src="assets/img/logmonitor.svg" alt="OctoPrint Log Monitor Logo" width="96" />
+  <img src="assets/img/logmonitor.svg" alt="OctoPrint‑LogMonitor icon" width="96" />
 </p>
 <h1 align="center">OctoPrint‑LogMonitor</h1>
-<!-- markdownlint-enable MD041 MD033 -->
+<!-- markdownlint-enable MD033 MD041 -->
 
-[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=gnu&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/blob/main/LICENSE)
-[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=gnu&logoColor=white)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
 [![OctoPrint](https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
-[![Latest Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases/latest)
+[![Pre-release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?include_prereleases&sort=semver&label=pre-release&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
 [![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-LogMonitor/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
-[![Made with Love](https://img.shields.io/badge/made_with-❤️-ff69b4?style=flat-square)](https://github.com/Ajimaru/OctoPrint-LogMonitor)
+[![Made with Love](https://img.shields.io/badge/made_with-%E2%9D%A4%EF%B8%8F-ff69b4?style=flat-square)](https://github.com/Ajimaru/OctoPrint-LogMonitor)
 
-### Live log streaming and searching for OctoPrint with severity alerting in the navbar and sidebar
-
-[![31% Vibe_Coded](https://img.shields.io/badge/31%25-Vibe_Coded-ff69b4?style=flat-square&logo=githubcopilot&logoColor=white)](https://github.com/ai-ecoverse/vibe-coded-badge-action)
+**Live log streaming and search for OctoPrint, right in the web interface.**\
+**Warnings and errors raise alerts in the navbar and sidebar, even while the tab is closed.**
 
 > [!NOTE]
-> **About this project.** I built this for my own printer setup with AI, and if
-> it helps others, even better. I have tested it to the best of my knowledge and
-> ability, and every change is backed by an automated test suite, CI, and
-> security scans (Bandit, CodeQL). Disclosed here per the OctoPrint plugin guidelines.
-> Issues and PRs are welcome.
+> **About this project.** I built this plugin for my own printer setup with the help
+> of AI, and if it helps others, even better. I have tested it to the best of my
+> knowledge and ability; every change runs through an automated test suite, CI and security
+> scanning (CodeQL, secret scanning). Disclosed here per the OctoPrint plugin
+> guidelines. Issues and discussions are welcome.
 
-<!-- markdownlint-disable MD033-->
-<img src="assets/img/main_screen.png" alt="OctoPrint Log Monitor Main Screen" width="666" />
-<!-- markdownlint-enable MD033-->
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <img src="assets/img/live-stream.png" width="480" alt="Live log stream with colour-coded severity levels">
+  <br>
+  <em>Live Log Stream – follow a log in real time, colour-coded by severity</em>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="assets/img/alert-history.png" width="480" alt="Alert history with the latest warnings and errors">
+  <br>
+  <em>History List – every warning, error and critical entry at a glance</em>
+</p>
+
+<!-- markdownlint-enable MD033 -->
 
 ## Highlights
 
-- 🔴 **Live Log Streaming** - Real-time log monitoring with tail-like behavior
-- 🔍 **Full-Text Search** - Search through log files with pagination
-- ⚠️ **Severity Alerts** - Visual indicators in Navbar and Sidebar for ERROR/CRITICAL events
-- 🎨 **Syntax Highlighting** - Color-coded severity levels (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-- 🔧 **Configurable** - Customize trigger levels, polling intervals, and display options
-- 📊 **Multiple Log Files** - Support for all OctoPrint log files
-- 🎯 **Smart Filtering** - Filter by severity level and free text in real-time
-- 📈 **Alert History** - View recent alerts with timestamps and messages
-- 📥 **Log Download** - Download log files directly from the plugin tab
-- 🧪 **Advanced Search** - Optional regex and case-sensitive search modes
-- 📤 **Export Results** - Export filtered/search results for offline analysis
-- 🔀 **Multi-Stream API** - Backend endpoints for parallel streaming of multiple logs
-- 🛡️ **Secure** - Path traversal protection, input validation, and rate limiting
-
-## Documentation
-
-Full documentation lives at **[ajimaru.github.io/OctoPrint-LogMonitor](https://ajimaru.github.io/OctoPrint-LogMonitor/)**:
-
-- [Configuration reference](https://ajimaru.github.io/OctoPrint-LogMonitor/configuration/) - every setting, default, and limit
-- [REST API reference](https://ajimaru.github.io/OctoPrint-LogMonitor/rest-api/) - all plugin endpoints and WebSocket push messages
-- [Troubleshooting](https://ajimaru.github.io/OctoPrint-LogMonitor/troubleshooting/) - common problems and fixes
+- 🔴 **Live log streaming** – follow any OctoPrint log in real time, colour-coded by severity
+- 🔍 **Search** – full-text search with severity filters, paging and CSV/TXT export
+- ⚠️ **Background alerts** – navbar badge, sidebar counters and optional toasts for WARNING, ERROR and CRITICAL entries
+- 📈 **Alert history** – every alert with time, logger and source file
+- 📥 **Download** – fetch any log file straight from the tab
+- 🛡️ **Safe by design** – path validation, size and rate limits, optional masking of secrets
 
 ## Installation
 
@@ -64,86 +62,13 @@ The link always installs the newest stable release; updates then arrive through
 OctoPrint's Software Update. Pre-releases and older versions are on the
 [releases page](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases).
 
-## Configuration
+## Documentation
 
-Access plugin settings via OctoPrint Settings → Plugins → Log Monitor. The most important options are listed below; see the [configuration reference](https://ajimaru.github.io/OctoPrint-LogMonitor/configuration/) for the complete list with ranges and built-in limits.
+Configuration, usage and development notes live in the **[wiki](https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki)**:
 
-### Display Settings
-
-- **Show in Navbar** - Display alert badge in navigation bar
-- **Show in Sidebar** - Display status widget in sidebar
-
-### Severity Triggers
-
-Configure which severity levels trigger alerts:
-
-- DEBUG
-- INFO
-- WARNING _(default)_
-- ERROR _(default)_
-- CRITICAL _(default)_
-
-### Streaming Settings
-
-- **Poll Interval** - How often to check for new log entries (default: 5s)
-- **Max Stream Lines** - Maximum number of lines in buffer (default: 500)
-- **Auto-scroll** - Automatically scroll to bottom (default: enabled)
-
-### Search Settings
-
-- **Results per Page** - Number of search results per page (default: 50)
-- **Regex Search** - Optional regular expression search mode
-- **Case-Sensitive Search** - Toggle exact case matching for queries
-
-## Usage
-
-### Live Streaming
-
-1. Navigate to the **Log Monitor** tab
-2. Select a log file from the dropdown
-3. Click **Start Streaming**
-4. Watch logs in real-time with color-coded severity levels
-
-**Controls:**
-
-- Use checkboxes to filter by severity level
-- Enter text in filter box for real-time client-side filtering
-- Click **Clear** to remove all displayed lines
-- Toggle **Auto-scroll** to control scroll behavior
-
-### Searching Logs
-
-1. Scroll down to the **Search Logs** section
-2. Enter your search query
-3. Select severity levels to include
-4. Click **Search**
-5. Navigate results with pagination controls
-
-### Alerts
-
-When a log entry matches configured trigger severities (default: WARNING/ERROR/CRITICAL):
-
-- A badge appears in the Navbar (if enabled)
-- The Sidebar widget updates (if enabled)
-- Click the badge/widget to open the Log Monitor tab and reset alerts
-
-## Development
-
-```bash
-git clone https://github.com/Ajimaru/OctoPrint-LogMonitor.git
-cd OctoPrint-LogMonitor
-python -m venv .venv && source .venv/bin/activate
-python -m pip install -e .[develop] pre-commit
-pre-commit install
-
-# Run the test suite
-python -m pytest
-
-# Lint / format (the same hooks CI runs)
-pre-commit run --all-files
-```
-
-The plugin API used by the frontend is documented in the [REST API reference](https://ajimaru.github.io/OctoPrint-LogMonitor/rest-api/).
+- [Configuration](https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/Configuration) – every setting, default and limit
+- [User Guide](https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/User-Guide) – live stream, search, alerts and troubleshooting
+- [Development Guide](https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/Development-Guide) – setup, architecture, REST API and code reference
 
 ## Code of Conduct
 
@@ -151,80 +76,67 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
-AGPLv3 - See [LICENSE](LICENSE) for details.
+AGPL-3.0-or-later – see [LICENSE](LICENSE).
 
 ## Support
 
-- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues)
-- 💬 **Discussion**: [GitHub Discussions](https://github.com/Ajimaru/OctoPrint-LogMonitor/discussions)
-
-Note: For logs and troubleshooting, enable "debug logging" in the plugin settings.
-
-## Credits
-
-- **Development**: Built following [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
-- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
+- 🐛 [Issues](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues) – bug reports and feature requests
+- 💬 [Discussions](https://github.com/Ajimaru/OctoPrint-LogMonitor/discussions) – questions, ideas and show-and-tell
 
 ## 100% Badge Coverage
 
-Summary: this project exposes many status and quality badges (CI, linting, coverage, releases, maintenance, etc.). The full badge set is available below; click to expand for details.
+Every status and quality badge of this project, grouped by topic.
 
 <!-- markdownlint-disable MD033 -->
 <details>
 <summary>Show all badges</summary>
 
-### 🏗️ 1. Build & Test Status
+### 🏗️ Build & Test
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/ci.yml?query=branch%3Amain)
-[![Docs workflow](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/docs.yml?branch=main&style=flat-square&label=docs&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/docs.yml?query=branch%3Amain)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/codeql.yml?branch=main&style=flat-square&label=CodeQL&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/codeql.yml?query=branch%3Amain)
+[![Release](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/release.yaml?style=flat-square&label=release&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/release.yaml)
+[![Wiki sync](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-LogMonitor/wiki-sync.yml?branch=main&style=flat-square&label=wiki&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/actions/workflows/wiki-sync.yml?query=branch%3Amain)
 
-### 🧪 2. Code Quality & Formatting
+### 🧪 Code Quality
 
 [![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-261230?style=flat-square&logo=ruff&logoColor=D7FF64)](https://github.com/astral-sh/ruff)
 [![Imports: isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat-square&labelColor=ef8336&logo=python&logoColor=white)](https://pycqa.github.io/isort/)
 [![Code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square&logo=prettier&logoColor=white)](https://github.com/prettier/prettier)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=flat-square&logo=pre-commit&logoColor=white)](https://pre-commit.com/)
-[![Codacy Badge](https://img.shields.io/codacy/grade/1b946ed41ef2479fa1eb254e6eea9fb0?style=flat-square&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-LogMonitor/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Codacy](https://img.shields.io/codacy/grade/1b946ed41ef2479fa1eb254e6eea9fb0?style=flat-square&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-LogMonitor/dashboard)
 [![Coverage](https://img.shields.io/codecov/c/github/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=codecov&logoColor=white)](https://codecov.io/gh/Ajimaru/OctoPrint-LogMonitor)
-[![Depfu](https://badges.depfu.com/badges/b1bd984976a5ccb7ac298737eabe686f/status.svg)](https://depfu.com)
-[![Known Vulnerabilities](https://snyk.io/test/github/Ajimaru/OctoPrint-LogMonitor/badge.svg)](https://snyk.io/test/github/Ajimaru/OctoPrint-LogMonitor)
 
-### 🔄 3. CI/CD & Release
+### 🔄 Release
 
-[![SemVer](https://img.shields.io/badge/semver-2.0.0-blue?style=flat-square&logo=semver&logoColor=white)](https://semver.org/)
-[![Release Date](https://img.shields.io/github/release-date/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
-[![Latest Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-LogMonitor/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
-[![Pre‑Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-LogMonitor?include_prereleases&label=pre-release&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
-[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![OctoPrint](https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
+[![Versioning: PEP 440](https://img.shields.io/badge/versioning-PEP%20440-blue?style=flat-square&logo=python&logoColor=white)](https://peps.python.org/pep-0440/)
+[![Release date](https://img.shields.io/github/release-date/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/releases)
 [![Maintenance](https://img.shields.io/maintenance/yes/2026?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/graphs/commit-activity)
 
-### 📊 4. Repository Activity
+### 📊 Activity
 
-[![Open Issues](https://img.shields.io/github/issues/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues?q=is%3Aissue%20state%3Aopen)
-[![Closed Issues](https://img.shields.io/github/issues-closed-raw/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues?q=is%3Aissue%20state%3Aclosed)
-[![Open PRs](https://img.shields.io/github/issues-pr/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/pulls?q=is%3Apr+is%3Aopen)
-[![Closed PRs](https://img.shields.io/github/issues-pr-closed/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/pulls?q=is%3Apr+is%3Aclosed)
-[![Last Commit](https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/commits/main)
-[![Commit Activity (year)](https://img.shields.io/github/commit-activity/y/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/graphs/commit-activity)
+[![Open issues](https://img.shields.io/github/issues/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues?q=is%3Aissue%20state%3Aopen)
+[![Closed issues](https://img.shields.io/github/issues-closed-raw/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/issues?q=is%3Aissue%20state%3Aclosed)
+[![Open PRs](https://img.shields.io/github/issues-pr/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/pulls?q=is%3Apr%20is%3Aopen)
+[![Closed PRs](https://img.shields.io/github/issues-pr-closed/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/pulls?q=is%3Apr%20is%3Aclosed)
+[![Last commit](https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-LogMonitor/main?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/y/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/graphs/commit-activity)
 [![Contributors](https://img.shields.io/github/contributors/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/graphs/contributors)
 
-### 🧾 5. Metadata
+### 🧾 Metadata
 
-![Code Size](https://img.shields.io/github/languages/code-size/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)
-[![Security](https://img.shields.io/badge/security-policy-blue?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/blob/main/SECURITY.md)
-[![Snyk](https://img.shields.io/badge/security-snyk-blueviolet?style=flat-square&logo=snyk&logoColor=white)](https://app.snyk.io)
-![Languages Count](https://img.shields.io/github/languages/count/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)
-![Top Language](https://img.shields.io/github/languages/top/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)
-[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=gnu&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/blob/main/LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-LogMonitor/pulls)
+![Code size](https://img.shields.io/github/languages/code-size/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)
+[![Security policy](https://img.shields.io/badge/security-policy-blue?style=flat-square&logo=github&logoColor=white)](SECURITY.md)
+![Languages](https://img.shields.io/github/languages/count/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)
+![Top language](https://img.shields.io/github/languages/top/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=github&logoColor=white)
 
 </details>
 <!-- markdownlint-enable MD033 -->
 
 ---
 
-![Stars](https://img.shields.io/github/stars/Ajimaru/OctoPrint-LogMonitor?style=social&logo=github) ![Forks](https://img.shields.io/github/forks/Ajimaru/OctoPrint-LogMonitor?style=social&logo=github) ![Watchers](https://img.shields.io/github/watchers/Ajimaru/OctoPrint-LogMonitor?style=social&logo=github)
+![Stars](https://img.shields.io/github/stars/Ajimaru/OctoPrint-LogMonitor?style=social&logo=github)
+![Forks](https://img.shields.io/github/forks/Ajimaru/OctoPrint-LogMonitor?style=social&logo=github)
+![Watchers](https://img.shields.io/github/watchers/Ajimaru/OctoPrint-LogMonitor?style=social&logo=github)
 
 **Like this plugin?** ⭐ Star the repo and share it with the OctoPrint community!
