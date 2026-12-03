@@ -183,7 +183,7 @@ publish it by hand. Tags with `a`, `b`, `rc` or `dev` become pre-releases.
 
 `docs/` is the source of this wiki: every `docs/*.md` file is a wiki page and the filename is
 the page name. The `wiki-sync` workflow copies them to the wiki on every push to the release
-branch that touches the docs, the screenshots or the code, and regenerates the
+or the development branch that touches the docs, the screenshots or the code, and regenerates the
 [Code Reference](Code-Reference) from the docstrings. Edits made directly in the wiki are
 overwritten by the next sync; change the file under `docs/` instead. `Home`, `_Sidebar` and
 `_Footer` live only in the wiki. Preview the generated pages locally with:
