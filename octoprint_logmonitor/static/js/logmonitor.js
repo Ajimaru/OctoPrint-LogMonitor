@@ -1,9 +1,14 @@
 /**
- * OctoPrint Log Monitor Plugin
- * JavaScript ViewModel
+ * Log Monitor view model: live log stream, log search, alert history,
+ * navbar badge and sidebar widget.
  */
 
 $(() => {
+    /**
+     * View model behind the Log Monitor tab, navbar badge and sidebar widget.
+     *
+     * @param {Array} parameters - Injected settingsViewModel and loginStateViewModel.
+     */
     function LogmonitorViewModel(parameters) {
         var self = this;
         // BlueprintPlugin routes are served under <BASEURL>/plugin/<id>/.
@@ -15,6 +20,7 @@ $(() => {
         }
         var pluginBaseUrl = octoBaseUrl + "plugin/logmonitor";
 
+        /** Send a request to the plugin API; thin wrapper around `$.ajax`. */
         function pluginAjax(opts) {
             return $.ajax(opts);
         }
@@ -23,6 +29,12 @@ $(() => {
         self.loginState = parameters[1];
         self.activeSubtab = ko.observable("live");
 
+        /**
+         * Switch between the live, search and history sub-tabs.
+         *
+         * @param {string} tabName - `live`, `search` or `history`; history reloads on open.
+         * @returns {boolean} Always false, so the link does not navigate.
+         */
         self.switchSubtab = (tabName) => {
             if (tabName !== "live" && tabName !== "search" && tabName !== "history") {
                 return false;
@@ -36,11 +48,19 @@ $(() => {
             return false;
         };
 
+        /** Return the plugin's settings observables, or null before settings load. */
         function getPluginSettings() {
             var root = self.settings && self.settings.settings;
             return root && root.plugins ? root.plugins.logmonitor : null;
         }
 
+        /**
+         * Read one plugin setting and unwrap its observable.
+         *
+         * @param {string} settingName - Key below `plugins.logmonitor`.
+         * @param {*} fallbackValue - Returned when the setting is missing.
+         * @returns {*} The setting value.
+         */
         function getPluginSetting(settingName, fallbackValue) {
             var ps = getPluginSettings();
             var setting = ps && ps[settingName];
@@ -52,6 +72,12 @@ $(() => {
             return !!getPluginSetting("debug_mode", false);
         });
 
+        /**
+         * Forward a frontend event to the server log; only active in debug mode.
+         *
+         * @param {string} message - Log message.
+         * @param {Object} [payload] - Extra data logged with the message.
+         */
         self.debugLog = (message, payload) => {
             if (!self.isDebugMode()) return;
 
@@ -71,6 +97,7 @@ $(() => {
             });
         };
 
+        /** Ask the backend to write one test entry per severity (debug mode only). */
         self.writeDebugTestEntries = () => {
             if (!self.isDebugMode()) {
                 new PNotify({
@@ -111,6 +138,7 @@ $(() => {
         var lineBuffer = [];
         var flushIntervalId = null;
 
+        /** Move buffered stream lines into the view, keeping at most `max_stream_lines`. */
         function flushLineBuffer() {
             if (lineBuffer.length === 0) return;
             var batch = lineBuffer.splice(0, lineBuffer.length);
@@ -137,6 +165,11 @@ $(() => {
         self.allLines = ko.observableArray([]);
         var suppressStreamSwitch = false;
 
+        /**
+         * Select a log file without switching the running stream.
+         *
+         * @param {string} value - Log file name.
+         */
         function setSelectedLogFile(value) {
             suppressStreamSwitch = true;
             self.selectedLogFile(value);
@@ -167,6 +200,11 @@ $(() => {
             UNKNOWN: 0
         });
 
+        /**
+         * Sum of all alert counters.
+         *
+         * @returns {number} Number of alerts.
+         */
         function totalAlerts() {
             var counts = self.alertCounts();
             return (
@@ -179,6 +217,11 @@ $(() => {
             );
         }
 
+        /**
+         * Most severe level with a non-zero counter.
+         *
+         * @returns {string} Level name, or an empty string without alerts.
+         */
         function highestAlertLevel() {
             var counts = self.alertCounts();
             if ((counts.CRITICAL || 0) > 0) return "CRITICAL";
@@ -344,6 +387,12 @@ $(() => {
         self.showNavbar = ko.observable(!!getPluginSetting("show_navbar", true));
         self.showSidebar = ko.observable(!!getPluginSetting("show_sidebar", true));
 
+        /**
+         * Keep an observable in sync with a boolean plugin setting.
+         *
+         * @param {string} settingKey - Plugin setting to follow.
+         * @param {Function} target - Observable that receives the value.
+         */
         function bindVisibilityToSetting(settingKey, target) {
             var ps = getPluginSettings();
             var obs = ps && ps[settingKey];
@@ -371,6 +420,11 @@ $(() => {
             return "Showing " + start + "-" + end + " of " + self.totalResults();
         });
 
+        /**
+         * Fill the default log file select in the settings dialog.
+         *
+         * @param {string[]} fileNames - Available log files.
+         */
         self.updateSettingsDefaultLogFileDropdown = (fileNames) => {
             var select = $("#settings_plugin_logmonitor_default_log_file");
             if (!select.length) return;
@@ -391,6 +445,11 @@ $(() => {
             }
         };
 
+        /**
+         * Fill the monitored logs select in the settings dialog, keeping the saved choice.
+         *
+         * @param {string[]} fileNames - Available log files.
+         */
         self.updateSettingsAlertMonitoredLogsDropdown = (fileNames) => {
             var select = $("#settings_plugin_logmonitor_alerts_monitored_logs");
             if (!select.length) return;
@@ -413,11 +472,23 @@ $(() => {
             });
         };
 
+        /**
+         * Render the alert monitor status block in the settings dialog.
+         *
+         * @param {Object} data - Response of `GET /alerts/monitor/status`.
+         * @param {string} [errorText] - Shown instead of the status when loading failed.
+         */
         self.renderAlertMonitorStatus = (data, errorText) => {
             var target = $("#settings_plugin_logmonitor_alert_monitor_status");
             var badge = $("#settings_plugin_logmonitor_alert_monitor_status_badge");
             if (!target.length) return;
 
+            /**
+             * Build an escaped HTML list of log file names.
+             *
+             * @param {string[]} logs - Log file names.
+             * @returns {string} HTML markup.
+             */
             function renderLogList(logs) {
                 if (!logs || logs.length === 0) {
                     return '<span class="muted">none</span>';
@@ -478,6 +549,7 @@ $(() => {
             );
         };
 
+        /** Fetch the background alert monitor status and render it. */
         self.loadAlertMonitorStatus = function () {
             var target = $("#settings_plugin_logmonitor_alert_monitor_status");
             var badge = $("#settings_plugin_logmonitor_alert_monitor_status_badge");
@@ -507,6 +579,11 @@ $(() => {
                 });
         };
 
+        /**
+         * Select the default log file, else keep the current choice, else the first file.
+         *
+         * @param {string[]} fileNames - Available log files.
+         */
         function selectPreferredLogFile(fileNames) {
             if (!Array.isArray(fileNames) || fileNames.length === 0) return;
 
@@ -525,7 +602,7 @@ $(() => {
             setSelectedLogFile(fileNames[0]);
         }
 
-        // Initialize
+        /** OctoPrint callback: apply saved settings and load the log file list. */
         self.onBeforeBinding = function () {
             self.autoScroll(!!getPluginSetting("auto_scroll", true));
             var defaultFile = getPluginSetting("default_log_file", "");
@@ -535,7 +612,7 @@ $(() => {
             self.loadAvailableFiles();
         };
 
-        // Load available log files
+        /** Fetch the log file list and update the tab and settings selects. */
         self.loadAvailableFiles = function () {
             pluginAjax({
                 url: pluginBaseUrl + "/files",
@@ -574,6 +651,10 @@ $(() => {
                 });
         };
 
+        /**
+         * OctoPrint callback: refresh the settings selects, wire the buttons and load
+         * the alert monitor status.
+         */
         self.onSettingsShown = function () {
             var files = self.availableLogFiles();
             if (files.length > 0) {
@@ -598,12 +679,14 @@ $(() => {
             self.loadAlertMonitorStatus();
         };
 
+        /** OctoPrint event: reload the alert monitor status after settings were saved. */
         self.onEventSettingsUpdated = function () {
             // Backend alert monitor gets restarted after settings save; refresh shown status.
             self.loadAlertMonitorStatus();
         };
 
         // Stream control
+        /** Start or stop the live stream. */
         self.toggleStream = function () {
             if (self.isSwitchingStream()) return;
 
@@ -614,6 +697,14 @@ $(() => {
             }
         };
 
+        /**
+         * Start streaming a log file; the backend sends its last lines first.
+         *
+         * @param {string} [targetFile] - Log file; defaults to the selected file.
+         * @param {Object} [options] - Stream options.
+         * @param {boolean} [options.isAutoSwitch] - Clear the view first; set when the
+         *     selection changes while streaming.
+         */
         self.startStream = function (targetFile, options) {
             var opts = options || {};
             var streamFile = targetFile || self.selectedLogFile();
@@ -671,6 +762,7 @@ $(() => {
                 });
         };
 
+        /** Stop the live stream and show the remaining buffered lines. */
         self.stopStream = function () {
             pluginAjax({
                 url: pluginBaseUrl + "/stream/stop",
@@ -697,6 +789,7 @@ $(() => {
                 });
         };
 
+        /** Remove all lines from the live view. */
         self.clearDisplay = function () {
             lineBuffer.length = 0;
             self.allLines([]);
@@ -707,6 +800,12 @@ $(() => {
             return self.isSearching() ? gettext("Searching...") : gettext("Search");
         });
 
+        /**
+         * Escape a value for use in HTML.
+         *
+         * @param {*} value - Value to escape; null and undefined become empty.
+         * @returns {string} Escaped text.
+         */
         function escapeHtml(value) {
             return String(value == null ? "" : value)
                 .replace(/&/g, "&amp;")
@@ -716,6 +815,12 @@ $(() => {
                 .replace(/'/g, "&#39;");
         }
 
+        /**
+         * Return text as HTML with the search matches wrapped in `mark` elements.
+         *
+         * @param {string} text - Log message.
+         * @returns {string} Escaped HTML.
+         */
         self.highlightSearchText = function (text) {
             var rawText = String(text == null ? "" : text);
             var query = String(self.searchQuery() || "");
@@ -761,6 +866,12 @@ $(() => {
             }
         };
 
+        /**
+         * Search the selected log file with the current query, levels and page.
+         *
+         * @param {Object} [options] - Search options.
+         * @param {boolean} [options.keepPage] - Stay on the current page instead of page 1.
+         */
         self.performSearch = function (options) {
             var opts = options || {};
             var keepPage = !!opts.keepPage;
@@ -840,6 +951,7 @@ $(() => {
                 });
         };
 
+        /** Show the previous page of search results. */
         self.previousPage = function () {
             if (self.canGoPrevious()) {
                 self.currentPage(self.currentPage() - 1);
@@ -847,6 +959,7 @@ $(() => {
             }
         };
 
+        /** Show the next page of search results. */
         self.nextPage = function () {
             if (self.canGoNext()) {
                 self.currentPage(self.currentPage() + 1);
@@ -855,6 +968,7 @@ $(() => {
         };
 
         // Alert functions
+        /** Reset the alert counters on the server and in the badge. */
         self.resetAlerts = function () {
             pluginAjax({
                 url: pluginBaseUrl + "/alerts/reset",
@@ -874,6 +988,11 @@ $(() => {
         };
 
         // Export functions
+        /**
+         * Download the current search results as a file.
+         *
+         * @param {string} format - `csv` or `txt`.
+         */
         self.exportResults = function (format) {
             if (self.searchResults().length === 0) {
                 alert("No results to export");
@@ -914,6 +1033,11 @@ $(() => {
         // a 500 raised while the file is being streamed) would then be treated
         // as a navigation: the browser left the page and OctoPrint reloaded
         // onto its first tab, losing the user's place with no error shown.
+        /**
+         * Download a log file; shows the server's error message on failure.
+         *
+         * @param {string} filename - Log file name.
+         */
         self.downloadLogFile = function (filename) {
             if (!filename) {
                 return;
@@ -974,7 +1098,7 @@ $(() => {
                 });
         };
 
-        // Load alert history
+        /** Load the alert history, newest first. */
         self.loadAlertHistory = function () {
             pluginAjax({
                 url: pluginBaseUrl + "/alert-history",
@@ -988,7 +1112,7 @@ $(() => {
             });
         };
 
-        // Clear alert history
+        /** Clear the alert history after confirmation. */
         self.clearAlertHistory = function () {
             if (!confirm("Clear all alert history?")) return;
 
@@ -1002,12 +1126,16 @@ $(() => {
             });
         };
 
-        // Auto-start streaming on page load
+        /** OctoPrint callback: load the alert history. */
         self.onStartup = function () {
             // Load alert history
             self.loadAlertHistory();
         };
 
+        /**
+         * OctoPrint callback: bind navbar and sidebar visibility, follow selection
+         * changes and start the stream when auto-start is enabled.
+         */
         self.onAfterBinding = function () {
             bindVisibilityToSetting("show_navbar", self.showNavbar);
             bindVisibilityToSetting("show_sidebar", self.showSidebar);
@@ -1047,6 +1175,11 @@ $(() => {
             }
         };
 
+        /**
+         * Open the tab on the live stream and reset the alerts.
+         *
+         * @returns {boolean} Always false, so the link does not navigate.
+         */
         self.openTab = function () {
             $('a[href="#tab_plugin_logmonitor"]').tab("show");
             self.activeSubtab("live");
@@ -1054,6 +1187,11 @@ $(() => {
             return false;
         };
 
+        /**
+         * Open the tab on the alert history and reset the alerts.
+         *
+         * @returns {boolean} Always false, so the link does not navigate.
+         */
         self.openHistoryTab = function () {
             $('a[href="#tab_plugin_logmonitor"]').tab("show");
             self.switchSubtab("history");
@@ -1061,7 +1199,12 @@ $(() => {
             return false;
         };
 
-        // WebSocket message handling
+        /**
+         * OctoPrint callback: buffer pushed log lines and handle severity alerts.
+         *
+         * @param {string} plugin - Sending plugin's identifier.
+         * @param {Object} data - Push message `log_line`, `log_lines` or `severity_alert`.
+         */
         self.onDataUpdaterPluginMessage = function (plugin, data) {
             if (plugin !== "logmonitor") return;
 
@@ -1078,6 +1221,11 @@ $(() => {
             }
         };
 
+        /**
+         * Update the counter of one severity and show a toast when enabled.
+         *
+         * @param {Object} alert - `severity_alert` push message.
+         */
         self.handleAlert = function (alert) {
             var level = String((alert && alert.level) || "").toUpperCase();
             if (!level) {
@@ -1115,6 +1263,7 @@ $(() => {
             }
         };
 
+        /** Scroll the live view to the newest line. */
         self.scrollToBottom = function () {
             var container = $(".logmonitor-output");
             if (container.length) {
