@@ -203,6 +203,14 @@ msgstr "Protokolle fuer Alarmueberwachung"
 msgid "Mask sensitive data in stream"
 msgstr "Sensible Daten im Stream maskieren"
 
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:136
+msgid "Match case"
+msgstr "Groß/klein beachten"
+
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:134
+msgid "Match upper and lower case exactly"
+msgstr "Groß- und Kleinschreibung genau beachten"
+
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:220
 msgid "Max alert history entries"
 msgstr "Maximale Alarmverlaufseintraege"
@@ -285,6 +293,10 @@ msgstr "Aktualisieren"
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:195
 msgid "Refresh status"
 msgstr "Status aktualisieren"
+
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:131
+msgid "Regex"
+msgstr "Regex"
 
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:91
 msgid "Results per page"
@@ -415,6 +427,10 @@ msgstr ""
 #: octoprint_logmonitor/templates/logmonitor_tab.jinja2:158
 msgid "Timestamp"
 msgstr "Zeitstempel"
+
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:129
+msgid "Treat the query as a regular expression"
+msgstr "Suchbegriff als regulären Ausdruck behandeln"
 
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:116
 msgid "Trigger alerts for"
