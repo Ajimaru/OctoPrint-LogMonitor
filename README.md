@@ -16,13 +16,6 @@
 **Live log streaming and search for OctoPrint, right in the web interface.**\
 **Warnings and errors raise alerts in the navbar and sidebar, even while the tab is closed.**
 
-> [!NOTE]
-> **About this project.** I built this plugin for my own printer setup with the help
-> of AI, and if it helps others, even better. I have tested it to the best of my
-> knowledge and ability; every change runs through an automated test suite, CI and security
-> scanning (CodeQL, secret scanning). Disclosed here per the OctoPrint plugin
-> guidelines. Issues and discussions are welcome.
-
 <!-- markdownlint-disable MD033 -->
 <p align="center">
   <img src="assets/img/live-stream.png" width="480" alt="Live log stream with colour-coded severity levels">
@@ -48,6 +41,15 @@
 - 📈 **Alert history** – every alert with time, logger and source file
 - 📥 **Download** – fetch any log file straight from the tab
 - 🛡️ **Safe by design** – path validation, size and rate limits, optional masking of secrets
+
+## About this project
+
+> [!NOTE]
+> I built this plugin for my own printer setup with the help
+> of AI, and if it helps others, even better. I have tested it to the best of my
+> knowledge and ability; every change runs through an automated test suite, CI and security
+> scanning (CodeQL, secret scanning). Disclosed here per the OctoPrint plugin
+> guidelines. Issues and discussions are welcome.
 
 ## Installation
 
@@ -104,7 +106,7 @@ Every status and quality badge of this project, grouped by topic.
 [![Imports: isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat-square&labelColor=ef8336&logo=python&logoColor=white)](https://pycqa.github.io/isort/)
 [![Code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square&logo=prettier&logoColor=white)](https://github.com/prettier/prettier)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=flat-square&logo=pre-commit&logoColor=white)](https://pre-commit.com/)
-[![Codacy](https://img.shields.io/codacy/grade/1b946ed41ef2479fa1eb254e6eea9fb0?style=flat-square&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-LogMonitor/dashboard)
+[![Codacy](https://img.shields.io/codacy/grade/2f2b48a5461a48c69529814defd2e381?style=flat-square&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-LogMonitor/dashboard)
 [![Coverage](https://img.shields.io/codecov/c/github/Ajimaru/OctoPrint-LogMonitor?style=flat-square&logo=codecov&logoColor=white)](https://codecov.io/gh/Ajimaru/OctoPrint-LogMonitor)
 
 ### 🔄 Release

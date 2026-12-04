@@ -5,7 +5,7 @@
 Log Monitor adds a **Log Monitor** tab, a sidebar widget and a navbar badge to OctoPrint.
 The tab streams and searches OctoPrint's log files; a background monitor raises alerts for
 WARNING, ERROR and CRITICAL entries even while the tab is closed. Settings are described on
-the [Configuration](Configuration) page.
+the [Configuration](Configuration.md) page.
 
 ## How it works
 
