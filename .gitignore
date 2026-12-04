@@ -1,17 +1,3 @@
-# Editors
-.qodo/
-.codacy/
-.claude/
-
-# VSCode AI rules
-.github/instructions/codacy.instructions.md
-.github/instructions/
-.vscode/
-*.code-workspace
-
-# Tasks & Ideas
-.ideas/
-
 # Python
 *.pyc
 *.swp
@@ -22,12 +8,6 @@ __pycache__/
 dist/
 build/
 .eggs/
-.pytest_cache/
-.ruff_cache/
-
-# IDEs
-.idea/
-*.iml
 
 # OS
 .DS_Store
@@ -44,7 +24,5 @@ env/
 .coverage
 .cache/
 .octoprint-*/
-
-# Local-only lint config
 .markdownlint.json
 .markdownlintignore
