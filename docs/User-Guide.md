@@ -55,9 +55,13 @@ file.
 2. Select the severity levels to include and click **Search**.
 3. Page through the results with **Previous** and **Next**; matches are highlighted.
 
+**Regex** treats the query as a regular expression, **Match case** matches upper and lower
+case exactly; the setting *Enable regex search by default* decides how **Regex** starts. An
+invalid expression shows its error instead of results. A match that runs too long is
+stopped by the `regex` package the plugin installs; without that package, patterns with
+nested quantifiers such as `(a+)+` are refused.
+
 **Export CSV** and **Export TXT** download the current results for offline analysis.
-Regular-expression and case-sensitive matching are available through the REST API
-(`use_regex`, `case_sensitive`); the search form has no switch for them yet.
 
 ## Alerts and history
 

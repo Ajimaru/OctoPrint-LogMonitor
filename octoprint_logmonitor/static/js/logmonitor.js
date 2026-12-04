@@ -605,6 +605,14 @@ $(() => {
         /** OctoPrint callback: apply saved settings and load the log file list. */
         self.onBeforeBinding = function () {
             self.autoScroll(!!getPluginSetting("auto_scroll", true));
+            // The Regex switch starts from the setting and follows it when it changes.
+            self.useRegex(!!getPluginSetting("regex_search_enabled", false));
+            var pluginSettings = getPluginSettings();
+            if (pluginSettings && ko.isObservable(pluginSettings.regex_search_enabled)) {
+                pluginSettings.regex_search_enabled.subscribe(function (value) {
+                    self.useRegex(!!value);
+                });
+            }
             var defaultFile = getPluginSetting("default_log_file", "");
             if (defaultFile) {
                 setSelectedLogFile(defaultFile);
@@ -924,6 +932,14 @@ $(() => {
                     self.searchResults(response.results);
                     self.totalResults(response.total);
                     self.hasSearched(true);
+                    // An invalid or refused pattern comes back as an empty result with a reason.
+                    if (response.error) {
+                        new PNotify({
+                            title: "Search Failed",
+                            text: response.error,
+                            type: "error"
+                        });
+                    }
                 })
                 .fail((error) => {
                     if (error && error.statusText === "abort") {
@@ -933,6 +949,8 @@ $(() => {
                     var message = "Error performing search";
                     if (error && error.status === 429) {
                         message = "Too many search requests. Please wait a moment.";
+                    } else if (error && error.responseJSON && error.responseJSON.error) {
+                        message = error.responseJSON.error;
                     }
 
                     self.debugLog("Search failed", {

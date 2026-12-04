@@ -195,6 +195,14 @@ msgstr ""
 msgid "Mask sensitive data in stream"
 msgstr ""
 
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:136
+msgid "Match case"
+msgstr ""
+
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:134
+msgid "Match upper and lower case exactly"
+msgstr ""
+
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:220
 msgid "Max alert history entries"
 msgstr ""
@@ -273,6 +281,10 @@ msgstr ""
 
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:195
 msgid "Refresh status"
+msgstr ""
+
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:131
+msgid "Regex"
 msgstr ""
 
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:91
@@ -397,6 +409,10 @@ msgstr ""
 msgid "Timestamp"
 msgstr ""
 
+#: octoprint_logmonitor/templates/logmonitor_tab.jinja2:129
+msgid "Treat the query as a regular expression"
+msgstr ""
+
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:116
 msgid "Trigger alerts for"
 msgstr ""
@@ -430,4 +446,3 @@ msgstr ""
 #: octoprint_logmonitor/templates/logmonitor_tab.jinja2:137
 msgid "results"
 msgstr ""
-
