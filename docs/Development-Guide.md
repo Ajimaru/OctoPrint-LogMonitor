@@ -2,7 +2,7 @@
 
 How Log Monitor is built, how to work on it, and the API the frontend uses. Function-level
 documentation generated from the docstrings and JSDoc comments is on the
-[Code Reference](Code-Reference) page.
+[Code Reference][code-reference] page.
 
 ## Setup
 
@@ -183,11 +183,14 @@ publish it by hand. Tags with `a`, `b`, `rc` or `dev` become pre-releases.
 
 `docs/` is the source of this wiki: every `docs/*.md` file is a wiki page and the filename is
 the page name. The `wiki-sync` workflow copies them to the wiki on every push to the release
-or the development branch that touches the docs, the screenshots or the code, and regenerates the
-[Code Reference](Code-Reference) from the docstrings. Edits made directly in the wiki are
-overwritten by the next sync; change the file under `docs/` instead. `Home`, `_Sidebar` and
-`_Footer` live only in the wiki. Preview the generated pages locally with:
+or the development branch that touches the docs, the screenshots or the code, and regenerates
+the [Code Reference][code-reference] from the docstrings. Edits made directly in the wiki are
+overwritten by the next sync; change the file under `docs/` instead, and link another page as
+`Page.md`: the sync turns that into a wiki link. `Home`, `_Sidebar` and `_Footer` live only
+in the wiki. Preview the generated pages locally with:
 
 ```bash
 python .github/scripts/build_wiki.py /tmp/wiki-preview
 ```
+
+[code-reference]: https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/Code-Reference

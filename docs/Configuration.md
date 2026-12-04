@@ -72,4 +72,4 @@ The backend enforces these limits regardless of the settings:
 - At most **20 files** per multi-stream request.
 - The search `limit` parameter caps at **1000**, the alert history `limit` at **500**.
 
-Next: the [User Guide](User-Guide) explains the tab, the sidebar widget and the navbar badge.
+Next: the [User Guide](User-Guide.md) explains the tab, the sidebar widget and the navbar badge.
