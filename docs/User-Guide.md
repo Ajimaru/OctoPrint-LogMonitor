@@ -7,6 +7,8 @@ The tab streams and searches OctoPrint's log files; a background monitor raises 
 WARNING, ERROR and CRITICAL entries even while the tab is closed. Settings are described on
 the [Configuration](Configuration.md) page.
 
+The interface follows OctoPrint's language setting; English and German are included.
+
 ## How it works
 
 ```mermaid
