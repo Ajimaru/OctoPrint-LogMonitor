@@ -1,7 +1,8 @@
 """Build the GitHub wiki pages from docs/ and the source code.
 
-Copies every docs/*.md page, points its relative asset links at one commit, and
-writes Code-Reference.md from the Python docstrings and the JSDoc comments.
+Copies every docs/*.md page, points its relative asset links at one commit, turns
+links between the pages into wiki links, and writes Code-Reference.md from the
+Python docstrings and the JSDoc comments.
 The wiki-sync workflow runs it; run it locally to preview the wiki:
 
     python .github/scripts/build_wiki.py <output-dir> [--sha SHA] [--repo OWNER/NAME]
@@ -24,6 +25,8 @@ SKIP_DIRS = {"__pycache__", "tests", "vendor", "translations", "3rdPartySoftware
 
 # Relative links from docs/ to the repository's assets/ folder.
 ASSET_LINK = re.compile(r"""(?<=[("'])\.\./assets/""")
+# Links between docs pages: "Page.md#part" in the repository, "Page#part" in the wiki.
+PAGE_LINK = re.compile(r"(?<=\]\()([\w-]+)\.md(?=[#)])")
 
 GOOGLE_SECTION = re.compile(
     r"^(Args|Arguments|Parameters|Params|Keyword Args|Returns|Return|Yields|Raises|"
@@ -91,6 +94,7 @@ def copy_pages(out: Path, repo: str, sha: str) -> list[str]:
     written = []
     for page in sorted((ROOT / "docs").glob("*.md")):
         text = ASSET_LINK.sub(base, page.read_text(encoding="utf-8"))
+        text = PAGE_LINK.sub(r"\1", text)
         (out / page.name).write_text(text, encoding="utf-8")
         written.append(page.name)
     return written
@@ -320,6 +324,18 @@ JS_SYMBOLS = [
     (re.compile(r"^(?:self|this)\.([\w$]+)\s*="), "property"),
     (
         re.compile(
+            r"^([\w$]+(?:\.[\w$]+)*)\s*=\s*(?:async\s+)?function\s*[\w$]*\s*\(([^)]*)\)"
+        ),
+        "member",
+    ),
+    (
+        re.compile(
+            r"^([\w$]+(?:\.[\w$]+)*)\s*=\s*(?:async\s+)?(?:\(([^)]*)\)|([\w$]+))\s*=>"
+        ),
+        "member",
+    ),
+    (
+        re.compile(
             r"^(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s+)?function\s*[\w$]*\s*\(([^)]*)\)"
         ),
         "function",
@@ -340,6 +356,23 @@ JS_SYMBOLS = [
         "member",
     ),
 ]
+# Tags that only describe structure; the page layout already shows it.
+JS_META_TAGS = {
+    "alias",
+    "class",
+    "constructor",
+    "func",
+    "function",
+    "global",
+    "inner",
+    "instance",
+    "memberof",
+    "method",
+    "module",
+    "name",
+    "namespace",
+    "static",
+}
 JS_TAG = re.compile(r"^@(\w+)\s*(?:\{([^}]*)\})?\s*(.*)$")
 
 
@@ -349,7 +382,7 @@ def js_symbol(line: str) -> tuple[str, str] | None:
         if match:
             groups = [g for g in match.groups() if g is not None]
             name = groups[0]
-            if kind in ("property", "value", "class"):
+            if kind in ("property", "value", "class", "typedef"):
                 return kind, name
             params = groups[1] if len(groups) > 1 else ""
             params = " ".join(params.split())
@@ -360,22 +393,31 @@ def js_symbol(line: str) -> tuple[str, str] | None:
 def render_jsdoc(body: str) -> str:
     lines = [re.sub(r"^\s*\* ?", "", line).rstrip() for line in body.strip().splitlines()]
     desc: list[str] = []
-    params: list[str] = []
-    other: list[str] = []
-    tag_lines: list[str] = []
+    tags: list[list[str]] = []
     for line in lines:
-        if line.startswith("@") or (tag_lines and line and not line.startswith("@")):
-            if line.startswith("@"):
-                tag_lines.append(line)
-            else:
-                tag_lines[-1] += " " + line.strip()
+        if line.startswith("@"):
+            tags.append([line])
+        elif tags:
+            tags[-1].append(line)
         else:
             desc.append(line)
-    for tag in tag_lines:
-        match = JS_TAG.match(tag)
+    params: list[str] = []
+    other: list[str] = []
+    examples: list[str] = []
+    is_type = any(re.match(r"@(typedef|callback)\b", tag[0]) for tag in tags)
+    for tag in tags:
+        match = JS_TAG.match(tag[0])
         if not match:
             continue
         name, kind, rest = match.groups()
+        if name in JS_META_TAGS or name in ("typedef", "callback"):
+            continue
+        if name == "example":
+            examples.append("\n".join([rest, *tag[1:]]).strip("\n"))
+            continue
+        rest = " ".join(
+            [rest, *(line.strip() for line in tag[1:] if line.strip())]
+        ).strip()
         kind_text = f" ({escape(kind.replace('*', 'any'))})" if kind else ""
         if name in ("param", "arg", "argument", "property", "prop"):
             pname, _, pdesc = rest.partition(" ")
@@ -384,15 +426,18 @@ def render_jsdoc(body: str) -> str:
             params.append(item)
         elif name in ("returns", "return"):
             other.append(f"**Returns{kind_text}:** {escape(rest.lstrip('- '))}".rstrip())
-        elif name in ("type",):
+        elif name == "type":
             other.append(f"**Type:** {escape(kind or rest)}")
         else:
             other.append(f"**@{name}**{kind_text} {escape(rest)}".rstrip())
     out = [escape("\n".join(desc).strip())]
     if params:
-        out += ["", "**Parameters**", ""] + [f"- {p}" for p in params]
+        title = "Properties" if is_type else "Parameters"
+        out += ["", f"**{title}**", ""] + [f"- {p}" for p in params]
     if other:
         out += [""] + [f"{o}  " for o in other]
+    for code in examples:
+        out += ["", "```js", code, "```"]
     return "\n".join(out).strip()
 
 
@@ -412,8 +457,13 @@ def render_js_file(path: Path) -> list[str]:
     header = ""
     groups: list[tuple[str, str, list[str]]] = []
     for match in JSDOC.finditer(text):
-        rest = text[match.end() :].lstrip("\n").splitlines()
-        following = next((line for line in rest if line.strip()), "")
+        rest = [line for line in text[match.end() :].splitlines() if line.strip()]
+        following = rest[0] if rest else ""
+        # A parameter list spread over several lines is joined into one.
+        index = 1
+        while "(" in following and ")" not in following and index < len(rest):
+            following += " " + rest[index].strip()
+            index += 1
         symbol = js_symbol(following)
         before = re.sub(r"/\*.*?\*/|//[^\n]*", "", text[: match.start()], flags=re.S)
         if not header and not before.strip().strip("'\";").replace("use strict", ""):
@@ -422,16 +472,27 @@ def render_js_file(path: Path) -> list[str]:
             ):
                 header = render_jsdoc(match.group(1))
                 continue
+        if "@ignore" in match.group(1):
+            continue
+        typedef = re.search(
+            r"@(?:typedef|callback)\s+(?:\{[^}]*\}\s*)?([\w$.]+)", match.group(1)
+        )
+        if typedef:
+            symbol = ("typedef", typedef.group(1))
         if symbol is None:
             continue
         kind, name = symbol
         doc = render_jsdoc(match.group(1))
-        is_owner = kind in ("class", "function") and re.match(r"[A-Z]", name)
+        is_owner = kind in ("class", "function") and (
+            re.match(r"[A-Z]", name) or re.match(r"[\w$]+ViewModel\(", name)
+        )
         if is_owner or not groups:
             groups.append((name if is_owner else "", doc if is_owner else "", []))
             if is_owner:
                 continue
-        label = {"property": "property ", "value": "const "}.get(kind, "")
+        label = {"property": "property ", "value": "const ", "typedef": "type "}.get(
+            kind, ""
+        )
         groups[-1][2].extend([f"{label}**`{name}`**", "", doc or "_No description._", ""])
     if not (header or groups):
         return []
@@ -445,7 +506,9 @@ def render_js_file(path: Path) -> list[str]:
             if doc:
                 out += [doc, ""]
         if members:
-            count = len([m for m in members if m.startswith(("**", "property", "const"))])
+            count = len(
+                [m for m in members if m.startswith(("**", "property", "const", "type "))]
+            )
             out += ["<details>", f"<summary>Members ({count})</summary>", ""]
             out += members + ["</details>", ""]
     return out

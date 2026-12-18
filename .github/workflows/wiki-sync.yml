@@ -1,10 +1,11 @@
 name: Wiki sync
 
-# Publishes docs/*.md and a generated code reference to the GitHub wiki.
+# Publishes docs/*.md and a generated code reference to the GitHub wiki, from the
+# release and the development branch alike; the last push wins.
 # docs/ is the source of truth: direct wiki edits to these pages are overwritten.
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, dev, testing]
     paths:
       - "docs/*.md"
       - "assets/img/**"

@@ -28,7 +28,7 @@ soon as you save. Values outside the allowed range are clamped automatically.
 
 | Setting                        | Key                    | Default | Range  | Description                                        |
 | ------------------------------ | ---------------------- | ------- | ------ | -------------------------------------------------- |
-| Enable regex search by default | `regex_search_enabled` | off     | —      | Meant to pre-enable regex queries; the search form does not apply it yet. |
+| Enable regex search by default | `regex_search_enabled` | off     | —      | Turns the **Regex** switch of the search form on by default. |
 | Results per page               | `search_page_size`     | `50`    | 10–500 | Search results per page.                           |
 
 ## Alerts & Notifications
@@ -72,4 +72,4 @@ The backend enforces these limits regardless of the settings:
 - At most **20 files** per multi-stream request.
 - The search `limit` parameter caps at **1000**, the alert history `limit` at **500**.
 
-Next: the [User Guide](User-Guide) explains the tab, the sidebar widget and the navbar badge.
+Next: the [User Guide](User-Guide.md) explains the tab, the sidebar widget and the navbar badge.

@@ -124,6 +124,18 @@
                         UNKNOWN
                     </label>
                 </div>
+                <div class="logmonitor-search-filters">
+                    <label class="checkbox inline"
+                           title="{{ _('Treat the query as a regular expression') }}">
+                        <input type="checkbox" data-bind="checked: useRegex">
+                        {{ _("Regex") }}
+                    </label>
+                    <label class="checkbox inline"
+                           title="{{ _('Match upper and lower case exactly') }}">
+                        <input type="checkbox" data-bind="checked: caseSensitive">
+                        {{ _("Match case") }}
+                    </label>
+                </div>
                 <button class="btn btn-primary"
                         data-bind="click: performSearch, enable: !isSearching(), text: searchButtonText">
                 </button>

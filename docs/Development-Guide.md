@@ -2,7 +2,7 @@
 
 How Log Monitor is built, how to work on it, and the API the frontend uses. Function-level
 documentation generated from the docstrings and JSDoc comments is on the
-[Code Reference](Code-Reference) page.
+[Code Reference][code-reference] page.
 
 ## Setup
 
@@ -11,11 +11,17 @@ git clone https://github.com/Ajimaru/OctoPrint-LogMonitor.git
 cd OctoPrint-LogMonitor
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -e ".[develop]" pre-commit
+python -m pip install OctoPrint     # optional: only to run the plugin locally (octoprint serve); the tests don't need it
 pre-commit install
 
 python -m pytest                 # test suite
 pre-commit run --all-files       # the same hooks CI runs
 ```
+
+`pre-commit run --all-files` reports `don't commit to branch` as **Failed** while `main`,
+`master`, `dev` or `testing` is checked out: the `no-commit-to-branch` hook blocks direct
+commits to those branches on purpose. Work on a feature branch, or skip that hook for a
+one-off check: `SKIP=no-commit-to-branch pre-commit run --all-files`.
 
 Supported: Python 3.9–3.15, OctoPrint 1.10 and newer (1.x and 2.x). CI tests every Python
 version against the OctoPrint line it supports.
@@ -169,9 +175,24 @@ in [SECURITY.md](https://github.com/Ajimaru/OctoPrint-LogMonitor/blob/main/SECUR
 
 ## Translations
 
-UI strings in the templates and the view model are translatable. The catalogs are managed
-with pybabel; `translations/README.txt` lists the extract, update and compile commands. CI
-checks that the catalogs match the source strings.
+English and German are included; the interface follows OctoPrint's language setting.
+
+- Templates mark text with `{{ _("…") }}`, the JavaScript with `gettext()`. Sentences with
+  values use placeholders, `_.sprintf(gettext("… %(name)s …"), {name: …})`, never concatenated
+  pieces. In templates a literal `%` is written `%%`.
+- `gettext` only exists once OctoPrint has started: call it inside functions or getters, never
+  while a script loads.
+- `babel.cfg` sets an empty `jsx =` so Babel does not misread the `/>/` regex in the view model;
+  `tests/test_i18n_extraction.py` guards it.
+- Strings OctoPrint itself translates (Save, Cancel, …) take OctoPrint's German wording. All
+  catalogs are merged at runtime, so a different translation would also change OctoPrint's own
+  interface.
+- The catalogs are `translations/messages.pot` and
+  `translations/<locale>/LC_MESSAGES/messages.po` with its compiled `.mo`. Both files are copied
+  to `octoprint_logmonitor/translations/`: templates read the `.mo`, the JavaScript strings come
+  from the `.po`. `translations/README.txt` has the pybabel commands.
+- The Translations job of the CI workflow fails when `messages.pot` or a catalog no longer
+  matches the sources.
 
 ## Releases
 
@@ -183,11 +204,14 @@ publish it by hand. Tags with `a`, `b`, `rc` or `dev` become pre-releases.
 
 `docs/` is the source of this wiki: every `docs/*.md` file is a wiki page and the filename is
 the page name. The `wiki-sync` workflow copies them to the wiki on every push to the release
-branch that touches the docs, the screenshots or the code, and regenerates the
-[Code Reference](Code-Reference) from the docstrings. Edits made directly in the wiki are
-overwritten by the next sync; change the file under `docs/` instead. `Home`, `_Sidebar` and
-`_Footer` live only in the wiki. Preview the generated pages locally with:
+or the development branch that touches the docs, the screenshots or the code, and regenerates
+the [Code Reference][code-reference] from the docstrings. Edits made directly in the wiki are
+overwritten by the next sync; change the file under `docs/` instead, and link another page as
+`Page.md`: the sync turns that into a wiki link. `Home`, `_Sidebar` and `_Footer` live only
+in the wiki. Preview the generated pages locally with:
 
 ```bash
 python .github/scripts/build_wiki.py /tmp/wiki-preview
 ```
+
+[code-reference]: https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/Code-Reference
