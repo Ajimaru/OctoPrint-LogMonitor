@@ -755,7 +755,7 @@ $(() => {
                         });
                     }
                 })
-                .fail((error) => {
+                .fail((_error) => {
                     if (opts.isAutoSwitch) {
                         setSelectedLogFile(self.activeStreamFile() || "");
                     }
