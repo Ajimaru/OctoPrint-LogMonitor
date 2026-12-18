@@ -11,11 +11,17 @@ git clone https://github.com/Ajimaru/OctoPrint-LogMonitor.git
 cd OctoPrint-LogMonitor
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -e ".[develop]" pre-commit
+python -m pip install OctoPrint     # optional: only to run the plugin locally (octoprint serve); the tests don't need it
 pre-commit install
 
 python -m pytest                 # test suite
 pre-commit run --all-files       # the same hooks CI runs
 ```
+
+`pre-commit run --all-files` reports `don't commit to branch` as **Failed** while `main`,
+`master`, `dev` or `testing` is checked out: the `no-commit-to-branch` hook blocks direct
+commits to those branches on purpose. Work on a feature branch, or skip that hook for a
+one-off check: `SKIP=no-commit-to-branch pre-commit run --all-files`.
 
 Supported: Python 3.9–3.15, OctoPrint 1.10 and newer (1.x and 2.x). CI tests every Python
 version against the OctoPrint line it supports.
