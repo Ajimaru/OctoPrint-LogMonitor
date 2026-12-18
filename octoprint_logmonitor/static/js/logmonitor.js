@@ -845,6 +845,9 @@ $(() => {
                 var safeQuery = self.useRegex()
                     ? query
                     : query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                // The user's own search in their own browser: plain text is escaped
+                // above and the length is capped, regex mode is meant to take a pattern.
+                // eslint-disable-next-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr
                 var pattern = new RegExp(safeQuery, flags);
 
                 var lastIndex = 0;
