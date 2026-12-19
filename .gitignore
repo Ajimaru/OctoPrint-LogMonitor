@@ -26,3 +26,5 @@ env/
 .octoprint-*/
 .markdownlint.json
 .markdownlintignore
+.coverage.*
+coverage.xml
