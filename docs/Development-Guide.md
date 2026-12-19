@@ -23,6 +23,12 @@ pre-commit run --all-files       # the same hooks CI runs
 commits to those branches on purpose. Work on a feature branch, or skip that hook for a
 one-off check: `SKIP=no-commit-to-branch pre-commit run --all-files`.
 
+Python lines are limited to 90 characters, comments, docstrings and strings included
+(`ruff.toml`, `.flake8` and `.editorconfig` agree). The `ruff-check` hook and CI reject
+longer lines, and `ruff format` does not wrap comments or strings, so break those by hand:
+long strings by implicit concatenation, long dict values in parentheses. `# noqa: E501` is
+only for what cannot be broken, such as URLs, long regexes or hex test data.
+
 Supported: Python 3.9–3.15, OctoPrint 1.10 and newer (1.x and 2.x). CI tests every Python
 version against the OctoPrint line it supports.
 
