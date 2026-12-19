@@ -1087,6 +1087,13 @@ $(() => {
                     // responseType "blob" the body arrives as a Blob and
                     // reading xhr.responseText throws. Parse the Blob
                     // instead, and notify once the text is available.
+                    /**
+                     * Show a sticky error notification for a failed log download.
+                     *
+                     * @param {string} [detail] - Error detail reported by the server, if
+                     *     any.
+                     * @returns {void}
+                     */
                     var notify = function (detail) {
                         var base = gettext("Failed to download log file");
                         new PNotify({
