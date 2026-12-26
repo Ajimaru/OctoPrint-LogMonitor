@@ -361,6 +361,7 @@ class LogmonitorPlugin(
     def get_template_vars(self):
         """Provide additional template variables for rendering settings UI."""
         return {
+            "version": self._plugin_version,
             "log_files": self._get_available_log_filenames(),
         }
 

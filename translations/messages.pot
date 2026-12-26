@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OctoPrint-LogMonitor 0.2.5\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-05 08:48+0100\n"
+"POT-Creation-Date: 2026-12-26 11:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,7 +49,7 @@ msgid "No alerts"
 msgstr ""
 
 #: octoprint_logmonitor/static/js/logmonitor.js:436
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:30
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:40
 #: octoprint_logmonitor/templates/logmonitor_tab.jinja2:25
 #: octoprint_logmonitor/templates/logmonitor_tab.jinja2:95
 msgid "Select log file..."
@@ -63,240 +63,244 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: octoprint_logmonitor/static/js/logmonitor.js:1088
+#: octoprint_logmonitor/static/js/logmonitor.js:1098
 msgid "Failed to download log file"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:2
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:8
+msgid "Version"
+msgstr ""
+
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:12
 msgid "Display Settings"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:8
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:18
 msgid "Show indicator in Navbar"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:10
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:20
 msgid "Display a badge in the navbar when severity alerts occur."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:18
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:28
 msgid "Show widget in Sidebar"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:20
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:30
 msgid "Display a widget in the sidebar showing log monitor status."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:23
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:33
 msgid "Streaming Settings"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:25
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:35
 msgid "Default log file"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:32
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:42
 msgid "Log file pre-selected in the stream dropdown on page load."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:40
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:50
 msgid "Auto-start streaming on page load"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:42
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:52
 msgid "Automatically start streaming the default log file when OctoPrint loads."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:46
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:56
 msgid "Poll interval (s)"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:54
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:64
 msgid "How often to check for new log entries (in seconds)."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:58
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:68
 msgid "Max stream lines"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:66
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:76
 msgid "Maximum number of lines to keep in the stream view buffer."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:74
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:84
 msgid "Auto-scroll enabled by default"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:76
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:86
 msgid ""
 "Sets the initial auto-scroll state when the page loads. Can be toggled at"
 " any time directly in the stream view."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:79
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:89
 msgid "Search Settings"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:85
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:95
 msgid "Enable regex search by default"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:87
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:97
 msgid "Pre-enable the regex search option in the search form."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:91
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:101
 msgid "Results per page"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:99
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:109
 msgid "Number of search results to display per page."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:102
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:112
 msgid "Alerts &amp; Notifications"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:108
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:118
 msgid "Enable alerts globally"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:110
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:120
 msgid "Turns all severity alert monitoring and notifications on or off."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:116
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:126
 msgid "Trigger alerts for"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:123
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:131
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:133
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:141
 msgid "Spam risk"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:124
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:134
 msgid "Very high alert volume when OctoPrint debug mode is enabled."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:132
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:142
 msgid ""
 "Can generate many alerts because log files usually contain frequent INFO "
 "entries."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:152
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:162
 msgid "Select which severity levels should trigger navbar/sidebar alerts."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:156
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:166
 msgid "Alert source logs"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:162
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:172
 msgid "Only selected logs"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:168
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:178
 msgid "All available logs"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:170
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:180
 msgid ""
 "Controls which log files are monitored for severity trigger alerts in the"
 " background."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:175
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:185
 msgid "Logs for alert monitoring"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:183
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:193
 msgid ""
 "These logs are monitored for severity triggers even when no live stream "
 "is open."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:187
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:197
 msgid "Alert monitor status"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:191
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:201
 msgid "Unknown"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:193
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:203
 msgid "Status not loaded yet."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:197
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:207
 msgid "Refresh status"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:198
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:208
 msgid "Shows which logs are currently monitored by the background alert worker."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:206
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:216
 msgid "Enable in-app toast notifications"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:208
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:218
 msgid ""
 "Show an OctoPrint-style toast notification in the web UI when a severity "
 "alert fires."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:216
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:226
 msgid "Keep alert history"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:218
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:228
 msgid "Store triggered alerts in a history list."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:222
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:232
 msgid "Max alert history entries"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:230
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:240
 msgid "Maximum number of alert history entries to keep."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:234
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:244
 msgid "Privacy"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:240
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:250
 msgid "Mask sensitive data in stream"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:242
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:252
 msgid "Redact API keys, passwords and e-mail addresses from streamed log lines."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:245
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:255
 msgid "Debug"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:251
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:261
 msgid "Enable debug mode in OctoPrint log"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:253
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:263
 msgid "Writes Log Monitor frontend debug events into the OctoPrint server log."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:258
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:268
 msgid "Write Debug Test Entries"
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:262
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:272
 msgid ""
 "Writes one test log entry for DEBUG, INFO, WARNING, ERROR, CRITICAL and "
 "UNKNOWN categories."
 msgstr ""
 
-#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:268
+#: octoprint_logmonitor/templates/logmonitor_settings.jinja2:278
 msgid "Changes take effect immediately after saving."
 msgstr ""
 
