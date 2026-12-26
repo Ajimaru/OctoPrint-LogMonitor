@@ -321,8 +321,8 @@ class LogmonitorPlugin(
     def get_assets(self):
         """Define asset files to include in the UI."""
         return {
-            "js": ["js/logmonitor.js"],
-            "css": ["css/logmonitor.css"],
+            "js": ["js/logmonitor.js", "js/settings_help.js"],
+            "css": ["css/logmonitor.css", "css/settings_help.css"],
         }
 
     # ~~ TemplatePlugin mixin
