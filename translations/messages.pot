@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OctoPrint-LogMonitor 0.2.5\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-26 13:54+0100\n"
+"POT-Creation-Date: 2026-12-26 14:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -296,8 +296,9 @@ msgstr ""
 
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:257
 msgid ""
-"Writes one test log entry for DEBUG, INFO, WARNING, ERROR, CRITICAL and "
-"UNKNOWN categories."
+"Needs the saved debug mode. Writes one test log entry for DEBUG, INFO, "
+"WARNING, ERROR, CRITICAL and UNKNOWN categories; with toast notifications"
+" on, each one shows a toast."
 msgstr ""
 
 #: octoprint_logmonitor/templates/logmonitor_settings.jinja2:262

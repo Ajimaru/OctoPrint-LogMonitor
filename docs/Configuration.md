@@ -59,9 +59,9 @@ alerts are raised even while the Log Monitor tab is closed.
 | ---------------------------------- | ------------ | ------- | -------------------------------------------------------------------------------------------- |
 | Enable debug mode in OctoPrint log | `debug_mode` | off     | Write frontend debug events to the server log and enable the debug endpoints.               |
 
-With debug mode on, **Write Debug Test Entries** writes one test line per severity (DEBUG,
+With debug mode on and saved, **Write Debug Test Entries** (greyed out otherwise) writes one test line per severity (DEBUG,
 INFO, WARNING, ERROR, CRITICAL, UNKNOWN) to `octoprint.log`, which exercises streaming,
-search and alerting end to end.
+search and alerting end to end. With toast notifications on, each line also shows a toast.
 
 ## Built-in limits
 

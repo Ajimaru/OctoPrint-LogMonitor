@@ -251,10 +251,10 @@
             <button type="button"
                     id="settings_plugin_logmonitor_debug_test_button"
                     class="btn btn-small btn-warning"
-                    data-bind="visible: settings.plugins.logmonitor.debug_mode()">
+                    data-bind="enable: settings.plugins.logmonitor.debug_mode()">
                 {{ _("Write Debug Test Entries") }}
             </button>
-            <span data-bind="visible: settings.plugins.logmonitor.debug_mode()">{{ help(_("Writes one test log entry for DEBUG, INFO, WARNING, ERROR, CRITICAL and UNKNOWN categories.")) }}</span>
+            {{ help(_("Needs the saved debug mode. Writes one test log entry for DEBUG, INFO, WARNING, ERROR, CRITICAL and UNKNOWN categories; with toast notifications on, each one shows a toast.")) }}
         </div>
     </div>
     <div class="alert alert-info">
