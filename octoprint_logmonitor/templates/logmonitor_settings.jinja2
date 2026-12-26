@@ -15,250 +15,280 @@
 </h2>
 <hr>
 <form class="form-horizontal">
-    <h5 class="logmonitor_section">{{ _("Display Settings") }}</h5>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.show_navbar">
-                {{ _("Show indicator in Navbar") }}{{ help(_("Display a badge in the navbar when severity alerts occur.")) }}
-            </label>
-        </div>
-    </div>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.show_sidebar">
-                {{ _("Show widget in Sidebar") }}{{ help(_("Display a widget in the sidebar showing log monitor status.")) }}
-            </label>
-        </div>
-    </div>
-    <h5 class="logmonitor_section">{{ _("Streaming Settings") }}</h5>
-    <div class="control-group">
-        <label class="control-label">{{ _("Default log file") }}{{ help(_("Log file pre-selected in the stream dropdown on page load.")) }}</label>
-        <div class="controls">
-            <select id="settings_plugin_logmonitor_default_log_file"
-                    class="input-medium"
-                    data-bind="value: settings.plugins.logmonitor.default_log_file">
-                <option value="">{{ _("Select log file...") }}</option>
-            </select>
-        </div>
-    </div>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.auto_start_streaming">
-                {{ _("Auto-start streaming on page load") }}{{ help(_("Automatically start streaming the default log file when OctoPrint loads.")) }}
-            </label>
-        </div>
-    </div>
-    <div class="control-group">
-        <label class="control-label">{{ _("Poll interval (s)") }}{{ help(_("How often to check for new log entries (in seconds).")) }}</label>
-        <div class="controls">
-            <input type="number"
-                   class="input-small"
-                   min="1"
-                   max="60"
-                   step="1"
-                   data-bind="value: settings.plugins.logmonitor.stream_poll_interval_s">
-        </div>
-    </div>
-    <div class="control-group">
-        <label class="control-label">{{ _("Max stream lines") }}{{ help(_("Maximum number of lines to keep in the stream view buffer.")) }}</label>
-        <div class="controls">
-            <input type="number"
-                   class="input-small"
-                   min="100"
-                   max="10000"
-                   step="1"
-                   data-bind="value: settings.plugins.logmonitor.max_stream_lines">
-        </div>
-    </div>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.auto_scroll">
-                {{ _("Auto-scroll enabled by default") }}{{ help(_("Sets the initial auto-scroll state when the page loads. Can be toggled at any time directly in the stream view.")) }}
-            </label>
-        </div>
-    </div>
-    <h5 class="logmonitor_section">{{ _("Search Settings") }}</h5>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.regex_search_enabled">
-                {{ _("Enable regex search by default") }}{{ help(_("Pre-enable the regex search option in the search form.")) }}
-            </label>
-        </div>
-    </div>
-    <div class="control-group">
-        <label class="control-label">{{ _("Results per page") }}{{ help(_("Number of search results to display per page.")) }}</label>
-        <div class="controls">
-            <input type="number"
-                   class="input-small"
-                   min="10"
-                   max="500"
-                   step="1"
-                   data-bind="value: settings.plugins.logmonitor.search_page_size">
-        </div>
-    </div>
-    <h5 class="logmonitor_section">{{ _("Alerts &amp; Notifications") }}</h5>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.alerts_enabled">
-                {{ _("Enable alerts globally") }}{{ help(_("Turns all severity alert monitoring and notifications on or off.")) }}
-            </label>
-        </div>
-    </div>
-    <fieldset class="logmonitor-alert-settings-group"
-              data-bind="css: { 'logmonitor-settings-disabled': !settings.plugins.logmonitor.alerts_enabled() }, attr: { disabled: settings.plugins.logmonitor.alerts_enabled() ? null : 'disabled' }">
-        <div class="control-group">
-            <label class="control-label">{{ _("Trigger alerts for") }}{{ help(_("Select which severity levels should trigger navbar/sidebar alerts.")) }}</label>
-            <div class="controls">
-                <label class="checkbox">
-                    <input type="checkbox"
-                           value="DEBUG"
-                           data-bind="checked: settings.plugins.logmonitor.severity_triggers">
-                    DEBUG
-                    <span class="label label-warning">{{ _("Spam risk") }}</span>
-                    <span class="muted">{{ _("Very high alert volume when OctoPrint debug mode is enabled.") }}</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox"
-                           value="INFO"
-                           data-bind="checked: settings.plugins.logmonitor.severity_triggers">
-                    INFO
-                    <span class="label label-warning">{{ _("Spam risk") }}</span>
-                    <span class="muted">{{ _("Can generate many alerts because log files usually contain frequent INFO entries.") }}</span>
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox"
-                           value="WARNING"
-                           data-bind="checked: settings.plugins.logmonitor.severity_triggers">
-                    WARNING
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox"
-                           value="ERROR"
-                           data-bind="checked: settings.plugins.logmonitor.severity_triggers">
-                    ERROR
-                </label>
-                <label class="checkbox">
-                    <input type="checkbox"
-                           value="CRITICAL"
-                           data-bind="checked: settings.plugins.logmonitor.severity_triggers">
-                    CRITICAL
-                </label>
-            </div>
-        </div>
-        <div class="control-group">
-            <label class="control-label">{{ _("Alert source logs") }}{{ help(_("Controls which log files are monitored for severity trigger alerts in the background.")) }}</label>
-            <div class="controls">
-                <label class="radio">
-                    <input type="radio"
-                           value="selected"
-                           data-bind="checked: settings.plugins.logmonitor.alerts_monitor_mode">
-                    {{ _("Only selected logs") }}
-                </label>
-                <label class="radio">
-                    <input type="radio"
-                           value="all"
-                           data-bind="checked: settings.plugins.logmonitor.alerts_monitor_mode">
-                    {{ _("All available logs") }}
-                </label>
-            </div>
-        </div>
-        <div class="control-group"
-             data-bind="visible: settings.plugins.logmonitor.alerts_monitor_mode() === 'selected'">
-            <label class="control-label">{{ _("Logs for alert monitoring") }}{{ help(_("These logs are monitored for severity triggers even when no live stream is open.")) }}</label>
-            <div class="controls">
-                <select id="settings_plugin_logmonitor_alerts_monitored_logs"
-                        class="input-large"
-                        multiple="multiple"
-                        size="6"
-                        data-bind="selectedOptions: settings.plugins.logmonitor.alerts_monitored_logs">
-                </select>
-            </div>
-        </div>
-        <div class="control-group">
-            <label class="control-label">{{ _("Alert monitor status") }}{{ help(_("Shows which logs are currently monitored by the background alert worker.")) }}</label>
-            <div class="controls">
-                <div class="logmonitor-monitor-status">
-                    <span id="settings_plugin_logmonitor_alert_monitor_status_badge"
-                          class="badge badge-info">{{ _("Unknown") }}</span>
-                    <div id="settings_plugin_logmonitor_alert_monitor_status"
-                         class="muted">{{ _("Status not loaded yet.") }}</div>
+    <ul class="nav nav-tabs" id="logmonitor_settings_tabs">
+        <li class="active">
+            <a href="#logmonitor_settings_tab_settings"
+               data-toggle="tab">{{ _("Settings") }}</a>
+        </li>
+        <li>
+            <a href="#logmonitor_settings_tab_info" data-toggle="tab">{{ _("Info") }}</a>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane active" id="logmonitor_settings_tab_settings">
+            <h5 class="logmonitor_section">{{ _("Display Settings") }}</h5>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.show_navbar">
+                        {{ _("Show indicator in Navbar") }}{{ help(_("Display a badge in the navbar when severity alerts occur.")) }}
+                    </label>
                 </div>
-                <button id="settings_plugin_logmonitor_alert_monitor_refresh"
-                        type="button"
-                        class="btn btn-mini">{{ _("Refresh status") }}</button>
+            </div>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.show_sidebar">
+                        {{ _("Show widget in Sidebar") }}{{ help(_("Display a widget in the sidebar showing log monitor status.")) }}
+                    </label>
+                </div>
+            </div>
+            <h5 class="logmonitor_section">{{ _("Streaming Settings") }}</h5>
+            <div class="control-group">
+                <label class="control-label">{{ _("Default log file") }}{{ help(_("Log file pre-selected in the stream dropdown on page load.")) }}</label>
+                <div class="controls">
+                    <select id="settings_plugin_logmonitor_default_log_file"
+                            class="input-medium"
+                            data-bind="value: settings.plugins.logmonitor.default_log_file">
+                        <option value="">{{ _("Select log file...") }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.auto_start_streaming">
+                        {{ _("Auto-start streaming on page load") }}{{ help(_("Automatically start streaming the default log file when OctoPrint loads.")) }}
+                    </label>
+                </div>
+            </div>
+            <div class="control-group">
+                <label class="control-label">{{ _("Poll interval (s)") }}{{ help(_("How often to check for new log entries (in seconds).")) }}</label>
+                <div class="controls">
+                    <input type="number"
+                           class="input-small"
+                           min="1"
+                           max="60"
+                           step="1"
+                           data-bind="value: settings.plugins.logmonitor.stream_poll_interval_s">
+                </div>
+            </div>
+            <div class="control-group">
+                <label class="control-label">{{ _("Max stream lines") }}{{ help(_("Maximum number of lines to keep in the stream view buffer.")) }}</label>
+                <div class="controls">
+                    <input type="number"
+                           class="input-small"
+                           min="100"
+                           max="10000"
+                           step="1"
+                           data-bind="value: settings.plugins.logmonitor.max_stream_lines">
+                </div>
+            </div>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.auto_scroll">
+                        {{ _("Auto-scroll enabled by default") }}{{ help(_("Sets the initial auto-scroll state when the page loads. Can be toggled at any time directly in the stream view.")) }}
+                    </label>
+                </div>
+            </div>
+            <h5 class="logmonitor_section">{{ _("Search Settings") }}</h5>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.regex_search_enabled">
+                        {{ _("Enable regex search by default") }}{{ help(_("Pre-enable the regex search option in the search form.")) }}
+                    </label>
+                </div>
+            </div>
+            <div class="control-group">
+                <label class="control-label">{{ _("Results per page") }}{{ help(_("Number of search results to display per page.")) }}</label>
+                <div class="controls">
+                    <input type="number"
+                           class="input-small"
+                           min="10"
+                           max="500"
+                           step="1"
+                           data-bind="value: settings.plugins.logmonitor.search_page_size">
+                </div>
+            </div>
+            <h5 class="logmonitor_section">{{ _("Alerts &amp; Notifications") }}</h5>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.alerts_enabled">
+                        {{ _("Enable alerts globally") }}{{ help(_("Turns all severity alert monitoring and notifications on or off.")) }}
+                    </label>
+                </div>
+            </div>
+            <fieldset class="logmonitor-alert-settings-group"
+                      data-bind="css: { 'logmonitor-settings-disabled': !settings.plugins.logmonitor.alerts_enabled() }, attr: { disabled: settings.plugins.logmonitor.alerts_enabled() ? null : 'disabled' }">
+                <div class="control-group">
+                    <label class="control-label">{{ _("Trigger alerts for") }}{{ help(_("Select which severity levels should trigger navbar/sidebar alerts.")) }}</label>
+                    <div class="controls">
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   value="DEBUG"
+                                   data-bind="checked: settings.plugins.logmonitor.severity_triggers">
+                            DEBUG
+                            <span class="label label-warning">{{ _("Spam risk") }}</span>
+                            <span class="muted">{{ _("Very high alert volume when OctoPrint debug mode is enabled.") }}</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   value="INFO"
+                                   data-bind="checked: settings.plugins.logmonitor.severity_triggers">
+                            INFO
+                            <span class="label label-warning">{{ _("Spam risk") }}</span>
+                            <span class="muted">{{ _("Can generate many alerts because log files usually contain frequent INFO entries.") }}</span>
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   value="WARNING"
+                                   data-bind="checked: settings.plugins.logmonitor.severity_triggers">
+                            WARNING
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   value="ERROR"
+                                   data-bind="checked: settings.plugins.logmonitor.severity_triggers">
+                            ERROR
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   value="CRITICAL"
+                                   data-bind="checked: settings.plugins.logmonitor.severity_triggers">
+                            CRITICAL
+                        </label>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">{{ _("Alert source logs") }}{{ help(_("Controls which log files are monitored for severity trigger alerts in the background.")) }}</label>
+                    <div class="controls">
+                        <label class="radio">
+                            <input type="radio"
+                                   value="selected"
+                                   data-bind="checked: settings.plugins.logmonitor.alerts_monitor_mode">
+                            {{ _("Only selected logs") }}
+                        </label>
+                        <label class="radio">
+                            <input type="radio"
+                                   value="all"
+                                   data-bind="checked: settings.plugins.logmonitor.alerts_monitor_mode">
+                            {{ _("All available logs") }}
+                        </label>
+                    </div>
+                </div>
+                <div class="control-group"
+                     data-bind="visible: settings.plugins.logmonitor.alerts_monitor_mode() === 'selected'">
+                    <label class="control-label">{{ _("Logs for alert monitoring") }}{{ help(_("These logs are monitored for severity triggers even when no live stream is open.")) }}</label>
+                    <div class="controls">
+                        <select id="settings_plugin_logmonitor_alerts_monitored_logs"
+                                class="input-large"
+                                multiple="multiple"
+                                size="6"
+                                data-bind="selectedOptions: settings.plugins.logmonitor.alerts_monitored_logs">
+                        </select>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">{{ _("Alert monitor status") }}{{ help(_("Shows which logs are currently monitored by the background alert worker.")) }}</label>
+                    <div class="controls">
+                        <div class="logmonitor-monitor-status">
+                            <span id="settings_plugin_logmonitor_alert_monitor_status_badge"
+                                  class="badge badge-info">{{ _("Unknown") }}</span>
+                            <div id="settings_plugin_logmonitor_alert_monitor_status"
+                                 class="muted">{{ _("Status not loaded yet.") }}</div>
+                        </div>
+                        <button id="settings_plugin_logmonitor_alert_monitor_refresh"
+                                type="button"
+                                class="btn btn-mini">{{ _("Refresh status") }}</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="controls">
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   data-bind="checked: settings.plugins.logmonitor.enable_notifications">
+                            {{ _("Enable in-app toast notifications") }}{{ help(_("Show an OctoPrint-style toast notification in the web UI when a severity alert fires.")) }}
+                        </label>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="controls">
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   data-bind="checked: settings.plugins.logmonitor.alert_history_enabled">
+                            {{ _("Keep alert history") }}{{ help(_("Store triggered alerts in a history list.")) }}
+                        </label>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">{{ _("Max alert history entries") }}{{ help(_("Maximum number of alert history entries to keep.")) }}</label>
+                    <div class="controls">
+                        <input type="number"
+                               class="input-small"
+                               min="10"
+                               max="500"
+                               step="1"
+                               data-bind="value: settings.plugins.logmonitor.max_alert_history">
+                    </div>
+                </div>
+            </fieldset>
+            <h5 class="logmonitor_section">{{ _("Privacy") }}</h5>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.mask_log_content">
+                        {{ _("Mask sensitive data in stream") }}{{ help(_("Redact API keys, passwords and e-mail addresses from streamed log lines.")) }}
+                    </label>
+                </div>
+            </div>
+            <h5 class="logmonitor_section">{{ _("Debug") }}</h5>
+            <div class="control-group">
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.logmonitor.debug_mode">
+                        {{ _("Enable debug mode in OctoPrint log") }}{{ help(_("Writes Log Monitor frontend debug events into the OctoPrint server log.")) }}
+                    </label>
+                    <button type="button"
+                            id="settings_plugin_logmonitor_debug_test_button"
+                            class="btn btn-small btn-warning"
+                            data-bind="enable: settings.plugins.logmonitor.debug_mode()">
+                        {{ _("Write Debug Test Entries") }}
+                    </button>
+                    {{ help(_("Needs the saved debug mode. Writes one test log entry for DEBUG, INFO, WARNING, ERROR, CRITICAL and UNKNOWN categories; with toast notifications on, each one shows a toast.")) }}
+                </div>
+            </div>
+            <div class="alert alert-info">
+                <i class="fa fa-info-circle"></i>
+                {{ _("Changes take effect immediately after saving.") }}
             </div>
         </div>
-        <div class="control-group">
-            <div class="controls">
-                <label class="checkbox">
-                    <input type="checkbox"
-                           data-bind="checked: settings.plugins.logmonitor.enable_notifications">
-                    {{ _("Enable in-app toast notifications") }}{{ help(_("Show an OctoPrint-style toast notification in the web UI when a severity alert fires.")) }}
-                </label>
-            </div>
+        <div class="tab-pane" id="logmonitor_settings_tab_info">
+            <h5 class="logmonitor_section">{{ _("Documentation") }}</h5>
+            <ul>
+                <li>
+                    <a href="https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/Configuration"
+                       target="_blank"
+                       rel="noopener noreferrer">{{ _("Configuration") }}</a>:
+                    {{ _("what each setting does") }}
+                </li>
+                <li>
+                    <a href="https://github.com/Ajimaru/OctoPrint-LogMonitor/wiki/User-Guide"
+                       target="_blank"
+                       rel="noopener noreferrer">{{ _("User Guide") }}</a>:
+                    {{ _("how to use the plugin") }}
+                </li>
+            </ul>
         </div>
-        <div class="control-group">
-            <div class="controls">
-                <label class="checkbox">
-                    <input type="checkbox"
-                           data-bind="checked: settings.plugins.logmonitor.alert_history_enabled">
-                    {{ _("Keep alert history") }}{{ help(_("Store triggered alerts in a history list.")) }}
-                </label>
-            </div>
-        </div>
-        <div class="control-group">
-            <label class="control-label">{{ _("Max alert history entries") }}{{ help(_("Maximum number of alert history entries to keep.")) }}</label>
-            <div class="controls">
-                <input type="number"
-                       class="input-small"
-                       min="10"
-                       max="500"
-                       step="1"
-                       data-bind="value: settings.plugins.logmonitor.max_alert_history">
-            </div>
-        </div>
-    </fieldset>
-    <h5 class="logmonitor_section">{{ _("Privacy") }}</h5>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.mask_log_content">
-                {{ _("Mask sensitive data in stream") }}{{ help(_("Redact API keys, passwords and e-mail addresses from streamed log lines.")) }}
-            </label>
-        </div>
-    </div>
-    <h5 class="logmonitor_section">{{ _("Debug") }}</h5>
-    <div class="control-group">
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox"
-                       data-bind="checked: settings.plugins.logmonitor.debug_mode">
-                {{ _("Enable debug mode in OctoPrint log") }}{{ help(_("Writes Log Monitor frontend debug events into the OctoPrint server log.")) }}
-            </label>
-            <button type="button"
-                    id="settings_plugin_logmonitor_debug_test_button"
-                    class="btn btn-small btn-warning"
-                    data-bind="enable: settings.plugins.logmonitor.debug_mode()">
-                {{ _("Write Debug Test Entries") }}
-            </button>
-            {{ help(_("Needs the saved debug mode. Writes one test log entry for DEBUG, INFO, WARNING, ERROR, CRITICAL and UNKNOWN categories; with toast notifications on, each one shows a toast.")) }}
-        </div>
-    </div>
-    <div class="alert alert-info">
-        <i class="fa fa-info-circle"></i>
-        {{ _("Changes take effect immediately after saving.") }}
     </div>
 </form>
