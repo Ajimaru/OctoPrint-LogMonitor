@@ -100,35 +100,35 @@
 }
 
 .logmonitor-logger {
-    color: #9cdcfe;
+    color: #0286cb;
     margin-right: 8px;
 }
 
 .logmonitor-message {
-    color: #d4d4d4;
+    color: inherit;
     white-space: pre-wrap;
     word-break: break-word;
 }
 
-/* Severity Colors */
+/* Severity colors, mid-tones that are readable on light and dark themes */
 .logmonitor-level-debug .logmonitor-level {
-    color: #c586c0;
+    color: #bf57b7;
 }
 
 .logmonitor-level-unknown .logmonitor-level {
-    color: #b0b0b0;
+    color: #7f7f7f;
 }
 
 .logmonitor-level-info .logmonitor-level {
-    color: #4ec9b0;
+    color: #2b8e7a;
 }
 
 .logmonitor-level-warning .logmonitor-level {
-    color: #dcdcaa;
+    color: #af7209;
 }
 
 .logmonitor-level-error .logmonitor-level {
-    color: #f48771;
+    color: #ed3c18;
 }
 
 .logmonitor-level-critical .logmonitor-level {
@@ -139,6 +139,35 @@
 
 .logmonitor-level-critical {
     background: rgba(255, 0, 0, 0.1);
+}
+
+/* The live stream looks like a terminal in every theme: light colors on black */
+.logmonitor-output .logmonitor-logger {
+    color: #9cdcfe;
+}
+
+.logmonitor-output .logmonitor-message {
+    color: #d4d4d4;
+}
+
+.logmonitor-output .logmonitor-level-debug .logmonitor-level {
+    color: #c586c0;
+}
+
+.logmonitor-output .logmonitor-level-unknown .logmonitor-level {
+    color: #b0b0b0;
+}
+
+.logmonitor-output .logmonitor-level-info .logmonitor-level {
+    color: #4ec9b0;
+}
+
+.logmonitor-output .logmonitor-level-warning .logmonitor-level {
+    color: #dcdcaa;
+}
+
+.logmonitor-output .logmonitor-level-error .logmonitor-level {
+    color: #f48771;
 }
 
 /* Status Bar */
@@ -231,7 +260,7 @@
 }
 
 .logmonitor-search-col-logger {
-    color: #3a9bd4;
+    color: #0286cb;
 }
 
 .logmonitor-search-col-level {

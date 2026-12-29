@@ -1030,13 +1030,20 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         )
 
     def test_on_after_startup_auto_start_success(self):
+        self._check_auto_start("octoprint.log")
+
+    def test_on_after_startup_auto_start_without_default_file(self):
+        """Saving any OctoPrint setting used to empty the default log file."""
+        self._check_auto_start("")
+
+    def _check_auto_start(self, default_log_file):
         log_path = Path(self.temp_dir) / "octoprint.log"
         log_path.write_text("line")
         values = dict(self.plugin.get_settings_defaults())
         values.update(
             {
                 "auto_start_streaming": True,
-                "default_log_file": "octoprint.log",
+                "default_log_file": default_log_file,
                 "stream_poll_interval_s": 1,
             }
         )
@@ -1047,12 +1054,13 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
 
         with (
             patch.object(self.plugin, "_restart_alert_monitoring"),
-            patch("octoprint_logmonitor.LogTailer", return_value=tailer),
+            patch("octoprint_logmonitor.LogTailer", return_value=tailer) as create_tailer,
         ):
             self.plugin.on_after_startup()
 
         tailer.start.assert_called_once()
         self.assertIsNotNone(self.plugin._tailer)
+        self.assertEqual(create_tailer.call_args.kwargs["filepath"], str(log_path))
 
     def test_on_after_startup_missing_default_file(self):
         values = dict(self.plugin.get_settings_defaults())

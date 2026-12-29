@@ -2,6 +2,7 @@
 
 # pylint: disable=protected-access
 
+import time
 from unittest import mock
 
 from octoprint_logmonitor.log_tailer import LogTailer
@@ -127,14 +128,29 @@ def test_run_waits_while_no_file_is_open(tmp_path):
 
     with (
         mock.patch.object(tailer, "_check_rotation", return_value=False),
-        mock.patch(
-            "octoprint_logmonitor.log_tailer.time.sleep",
+        mock.patch.object(
+            tailer._stop_flag,
+            "wait",
             side_effect=lambda _s: tailer._stop_flag.set(),
-        ) as sleep,
+        ) as wait,
     ):
         tailer._run()
 
-    sleep.assert_called_once_with(0.01)
+    wait.assert_called_once_with(0.01)
+
+
+def test_stop_does_not_wait_for_the_next_poll(tmp_path):
+    """Saving any setting stops the tailers, the browser waits for that."""
+    log = tmp_path / "octoprint.log"
+    log.write_text("")
+    tailer = LogTailer(str(log), callback=mock.Mock(), poll_interval=30)
+    assert tailer.start()
+    time.sleep(0.1)
+
+    started = time.monotonic()
+    assert tailer.stop(timeout=2)
+
+    assert time.monotonic() - started < 1
 
 
 def test_run_logs_unexpected_errors_and_exits(tmp_path):

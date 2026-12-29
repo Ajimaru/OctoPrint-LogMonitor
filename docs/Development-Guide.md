@@ -49,7 +49,7 @@ version against the OctoPrint line it supports.
 | `octoprint_logmonitor/security.py`       | Filename and path validation, file-size guard, rate limiting, sensitive-data masking.             |
 | `octoprint_logmonitor/static/js/`        | Knockout view model for the tab, navbar badge and sidebar widget.                                 |
 | `octoprint_logmonitor/templates/`        | Jinja templates for tab, navbar, sidebar and settings.                                             |
-| `tests/`                                 | pytest suite; OctoPrint is mocked where needed.                                                    |
+| `tests/`                                 | pytest suite; OctoPrint is mocked where needed. `tests/js`: tab, `node --test tests/js/*.test.js`. |
 | `translations/`                          | Babel catalogs (see `translations/README.txt`).                                                    |
 
 ## Architecture
