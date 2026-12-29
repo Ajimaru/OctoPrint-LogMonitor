@@ -6,7 +6,6 @@ Similar to 'tail -f' behavior for live log streaming.
 
 import os
 import threading
-import time
 from typing import Any, Callable, Optional
 
 from .log_parser import parse_line
@@ -156,7 +155,7 @@ class LogTailer:
                     self._reopen_file()
 
                 if self._file is None:
-                    time.sleep(self._poll_interval)
+                    self._stop_flag.wait(self._poll_interval)
                     continue
 
                 # Read new lines
@@ -174,8 +173,8 @@ class LogTailer:
                         if self._logger:
                             self._logger.error(f"Error in callback: {e}")
                 else:
-                    # No new data, wait before next check
-                    time.sleep(self._poll_interval)
+                    # No new data, wait before next check; stop() ends the wait
+                    self._stop_flag.wait(self._poll_interval)
 
         except Exception as e:  # pylint: disable=broad-exception-caught
             # Top-level guard: the background thread must never propagate
