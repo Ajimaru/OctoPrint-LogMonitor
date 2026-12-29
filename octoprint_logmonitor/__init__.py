@@ -152,7 +152,9 @@ class LogmonitorPlugin(
         # Auto-start streaming if enabled
         if self._settings.get(["auto_start_streaming"]):
             try:
-                default_log_file = self._settings.get(["default_log_file"])
+                default_log_file = (
+                    self._settings.get(["default_log_file"]) or "octoprint.log"
+                )
                 log_dir = self._get_logs_base_folder()
                 filepath = os.path.join(log_dir, default_log_file)
 

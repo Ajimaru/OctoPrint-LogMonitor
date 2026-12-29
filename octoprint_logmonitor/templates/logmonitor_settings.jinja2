@@ -49,9 +49,12 @@
             <div class="control-group">
                 <label class="control-label">{{ _("Default log file") }}{{ help(_("Log file pre-selected in the stream dropdown on page load.")) }}</label>
                 <div class="controls">
+                    <!-- valueAllowUnset: the log files are added after the settings are
+                         bound. Without it Knockout empties the setting meanwhile, and
+                         the next save of any OctoPrint setting stores that. -->
                     <select id="settings_plugin_logmonitor_default_log_file"
                             class="input-medium"
-                            data-bind="value: settings.plugins.logmonitor.default_log_file">
+                            data-bind="value: settings.plugins.logmonitor.default_log_file, valueAllowUnset: true">
                         <option value="">{{ _("Select log file...") }}</option>
                     </select>
                 </div>

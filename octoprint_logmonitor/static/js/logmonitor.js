@@ -580,7 +580,8 @@ $(() => {
         };
 
         /**
-         * Select the default log file, else keep the current choice, else the first file.
+         * Select the default log file, else keep the current choice, else OctoPrint's own
+         * log, else the first file.
          *
          * @param {string[]} fileNames - Available log files.
          */
@@ -599,7 +600,9 @@ $(() => {
                 return;
             }
 
-            setSelectedLogFile(fileNames[0]);
+            setSelectedLogFile(
+                fileNames.indexOf("octoprint.log") !== -1 ? "octoprint.log" : fileNames[0]
+            );
         }
 
         /** OctoPrint callback: apply saved settings and load the log file list. */
@@ -1193,13 +1196,12 @@ $(() => {
             });
 
             if (self.settings.settings.plugins.logmonitor.auto_start_streaming()) {
-                var file = self.settings.settings.plugins.logmonitor.default_log_file();
-                if (file) {
-                    setSelectedLogFile(file);
-                    setTimeout(() => {
-                        self.startStream();
-                    }, 500);
-                }
+                setSelectedLogFile(
+                    getPluginSetting("default_log_file", "") || "octoprint.log"
+                );
+                setTimeout(() => {
+                    self.startStream();
+                }, 500);
             }
         };
 
