@@ -161,6 +161,9 @@ Lines from multi-streams carry a `_source_file` field.
 | POST   | `/alert-history/clear`     | Clear the history.                                                 |
 | GET    | `/alerts/monitor/status`   | Monitor configuration and the files it actively watches.           |
 
+The `timestamp` of an alert entry is the time of its log line, in the format of the log.
+A line without a time gets the time it was read.
+
 ### Debug (requires `debug_mode`)
 
 | Method | Path                   | Description                                                       |
