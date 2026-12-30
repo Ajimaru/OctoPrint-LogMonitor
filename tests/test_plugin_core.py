@@ -11,12 +11,14 @@ import sys
 import tempfile
 import types
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock, patch
 
 import flask
 
+from octoprint_logmonitor.log_parser import parse_line
 from octoprint_logmonitor.security import MAX_HISTORY_LIMIT, MAX_SEARCH_LIMIT
 
 
@@ -325,6 +327,36 @@ class TestPluginCore(OctoPrintAccessPatchedTestCase):
         calls = self.plugin._plugin_manager.send_plugin_message.call_args_list
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0].args[1]["type"], "severity_alert")
+
+    def _history_of(self, *lines):
+        """Pass raw log lines through the alert monitor and return the history."""
+        values = dict(self.plugin.get_settings_defaults())
+        values["severity_triggers"] = ["WARNING", "ERROR", "UNKNOWN"]
+        self.plugin._settings = FakeSettings(self.temp_dir, values)
+        self.plugin._refresh_runtime_alert_settings()
+        for line in lines:
+            self.plugin._handle_alert_line(parse_line(line))
+        return self.plugin._alert_history
+
+    def test_alert_history_carries_the_time_of_the_log_line(self):
+        history = self._history_of(
+            "2026-02-19 10:00:02,933 - octoprint.plugin - ERROR - Error calling a plugin",
+            "2026-02-19 10:00:03,645 - octoprint.plugins.mqtt - WARNING - No keys",
+        )
+
+        self.assertEqual(
+            [entry["timestamp"] for entry in history],
+            ["2026-02-19 10:00:02,933", "2026-02-19 10:00:03,645"],
+        )
+
+    def test_alert_without_a_time_in_the_log_carries_the_current_time(self):
+        before = datetime.now() - timedelta(seconds=1)
+        history = self._history_of("KeyError: 'progress'")
+
+        self.assertEqual(len(history), 1)
+        shown = datetime.strptime(history[0]["timestamp"], "%Y-%m-%d %H:%M:%S,%f")
+        self.assertRegex(history[0]["timestamp"], r",\d{3}$")
+        self.assertTrue(before <= shown <= datetime.now() + timedelta(seconds=1))
 
     def test_handle_log_line_masks_without_alert(self):
         values = dict(self.plugin.get_settings_defaults())
@@ -1255,6 +1287,10 @@ class TestPluginHelpers(OctoPrintAccessPatchedTestCase):
         self.plugin._logger.critical.assert_called()
         self.assertEqual(len(self.plugin._alert_history), 6)
         self.assertEqual(self.plugin._alert_history[-1]["level"], "UNKNOWN")
+        for entry in self.plugin._alert_history:
+            self.assertRegex(
+                entry["timestamp"], r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d{3}$"
+            )
 
     def test_handle_alert_line_ignores_debug_test_marker(self):
         values = dict(self.plugin.get_settings_defaults())

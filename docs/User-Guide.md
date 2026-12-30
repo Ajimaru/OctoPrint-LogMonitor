@@ -75,7 +75,7 @@ CRITICAL):
 - the navbar badge shows the number of alerts, coloured by the most severe level;
 - the sidebar widget lists the counters per level;
 - a toast appears, if in-app notifications are enabled;
-- the entry is added to the **History List** tab.
+- the entry is added to the **History List** tab, with the time of the log line.
 
 <img src="../assets/img/alert-history.png" width="588" alt="Alert history list">
 

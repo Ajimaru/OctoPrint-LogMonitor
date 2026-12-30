@@ -11,7 +11,6 @@ import json
 import logging
 import os
 import threading
-from datetime import datetime
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _pkg_version
 from typing import Any, Literal
@@ -20,6 +19,7 @@ import flask
 import octoprint.plugin
 from octoprint.server.util.flask import no_firstrun_access
 
+from .log_parser import current_timestamp
 from .log_searcher import LogSearcher
 from .log_tailer import LogTailer
 from .security import (
@@ -887,7 +887,7 @@ class LogmonitorPlugin(
 
                 self._record_alert_line(
                     {
-                        "timestamp": datetime.now().isoformat(),
+                        "timestamp": current_timestamp(),
                         "logger": self._logger.name,
                         "level": level,
                         "message": prefix + message,
@@ -1237,7 +1237,7 @@ class LogmonitorPlugin(
         try:
             log_dir = self._get_logs_base_folder()
             filepath = os.path.join(log_dir, "octoprint.log")
-            timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S,%f")[:-3]
+            timestamp = current_timestamp()
             with open(filepath, "a", encoding="utf-8", errors="replace") as handle:
                 handle.write(f"{timestamp} - {self._logger.name} - UNKNOWN - {message}\n")
         except OSError as e:
@@ -1528,7 +1528,8 @@ class LogmonitorPlugin(
 
                 if runtime_settings["alert_history_enabled"]:
                     alert_entry = {
-                        "timestamp": datetime.now().isoformat(),
+                        # The time in the log; the monitor reads it only later.
+                        "timestamp": parsed_line.get("timestamp") or current_timestamp(),
                         "level": level,
                         "logger": parsed_line.get("logger", ""),
                         "message": parsed_line.get("message", ""),

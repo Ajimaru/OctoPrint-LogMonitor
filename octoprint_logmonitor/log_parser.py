@@ -27,6 +27,7 @@ message.
 """
 
 import re
+from datetime import datetime
 from typing import Any
 
 #: Timestamp prefix shared by all supported formats.
@@ -61,6 +62,11 @@ SERIAL_IO_PATTERN = re.compile(rf"^({_TIMESTAMP})\s+(>>>|<<<)\s+(.+)$")
 #: Keywords used to infer a severity level from free-form serial-log
 #: messages, checked in order of decreasing severity.
 _INFERRED_LEVELS = ("CRITICAL", "ERROR", "WARNING", "DEBUG")
+
+
+def current_timestamp() -> str:
+    """Return the current time the way OctoPrint writes it to its logs."""
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S,%f")[:-3]
 
 
 def parse_line(line: str) -> dict[str, Any]:
